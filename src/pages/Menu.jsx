@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { Plus, Search, X } from 'lucide-react'
 import { menu, canAddToCart } from '../data/menu'
 import { categories, groups } from '../data/categories'
@@ -10,6 +10,7 @@ import ProductCard from '../components/ProductCard'
 import ProductSheet from '../components/ProductSheet'
 import { DietMark } from '../components/icons'
 import { Reveal } from '../components/Bits'
+import MenuCard from '../components/MenuCard'
 
 const PHOTO_SECTIONS = new Set(['signature-cakes', 'nuts-cakes', 'chocolate-cakes', 'special-flavour-cakes', 'fresh-cream-cakes', 'custom-cakes'])
 const DIET_SECTIONS = new Set(['burgers', 'veg-pizzas', 'non-veg-pizzas', 'veg-sandwiches', 'non-veg-sandwiches', 'fries'])
@@ -25,6 +26,8 @@ export default function Menu() {
   const [diet, setDiet] = useState('all')
   const [open, setOpen] = useState(null)
   const { hash } = useLocation()
+  const [params, setParams] = useSearchParams()
+  const view = params.get('view') === 'card' ? 'card' : 'list'
 
   const q = query.trim().toLowerCase()
   const visible = useMemo(
@@ -54,8 +57,21 @@ export default function Menu() {
           <p className="menu-hero__lead">
             Cakes come in ½ kg and 1 kg where the menu card lists both. Prices marked “GST extra” are before GST, as printed.
           </p>
+          <div className="view-tabs" role="tablist" aria-label="How to view the menu">
+            <button type="button" role="tab" aria-selected={view === 'list'} className={view === 'list' ? 'is-on' : ''} onClick={() => setParams({}, { replace: true })}>
+              Order online
+            </button>
+            <button type="button" role="tab" aria-selected={view === 'card'} className={view === 'card' ? 'is-on' : ''} onClick={() => setParams({ view: 'card' }, { replace: true })}>
+              Menu card
+            </button>
+          </div>
         </div>
       </header>
+
+      {view === 'card' ? (
+        <MenuCard />
+      ) : (
+      <>
 
       <div className="menu-tools">
         <div className="wrap menu-tools__row">
@@ -127,6 +143,8 @@ export default function Menu() {
           </section>
         ))}
       </div>
+      </>
+      )}
       <ProductSheet item={open} onClose={() => setOpen(null)} />
     </div>
   )
