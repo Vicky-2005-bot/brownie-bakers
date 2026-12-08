@@ -21,7 +21,6 @@ export default function Footer() {
           <Link to="/menu">Explore Menu</Link>
           <Link to="/custom-cakes">Custom Cakes</Link>
           <Link to="/order">Your order</Link>
-          <a href="/assets/brownie-bakers-menu.pdf" target="_blank" rel="noopener">Menu card (PDF, 7 MB)</a>
         </nav>
 
         <div className="footer__col">

@@ -52,8 +52,7 @@ export default function Menu() {
           <p className="eyebrow">The menu</p>
           <h1 className="h1">Everything on our counter, with prices</h1>
           <p className="menu-hero__lead">
-            Cakes come in ½ kg and 1 kg where the menu card lists both. Prices marked “GST extra” are before GST, as printed.{' '}
-            <a href="/assets/brownie-bakers-menu.pdf" target="_blank" rel="noopener" className="text-link">Open the menu card (PDF)</a>
+            Cakes come in ½ kg and 1 kg where the menu card lists both. Prices marked “GST extra” are before GST, as printed.
           </p>
         </div>
       </header>

@@ -1,6 +1,6 @@
 # Menu verification report
 
-Source: the official Brownie Bakers menu card (25-page PDF, copy at `public/assets/brownie-bakers-menu.pdf`).
+Source: the official Brownie Bakers menu card (25-page PDF). The PDF itself is not published on the site: the whole menu is shown as pages of the website.
 Every price on the website comes from `src/data/menu.js`, which was typed from that PDF page by page.
 Nothing was guessed. Items below need the owner to confirm before launch.
 
