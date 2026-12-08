@@ -44,7 +44,9 @@ export default function ProductCard({ item, onOpen, feature = false }) {
         )}
 
         <div className="pcard__actions">
-          {canAddToCart(item) ? (
+          {!item.available && !item.enquiry ? (
+            <span className="soldout">Sold out today</span>
+          ) : canAddToCart(item) ? (
             <button type="button" className="btn btn--accent btn--sm" onClick={() => add(item.id, size)}>
               Add{current ? ` · ${rupees(current)}` : ''}
             </button>

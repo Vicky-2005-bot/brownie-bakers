@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, MapPin, Phone } from 'lucide-react'
 import { byId, signatureIds } from '../data/menu'
+import { shown, useCatalog } from '../lib/catalog'
 import { categoryById, exploreTiles } from '../data/categories'
 import { branches, business, tel } from '../data/locations'
 import { waLink, branchHello } from '../lib/whatsapp'
 import useSeo from '../lib/useSeo'
+import { pages as seo } from '../data/seo'
 import ProductCard from '../components/ProductCard'
 import ProductSheet from '../components/ProductSheet'
 import { Reveal } from '../components/Bits'
@@ -15,12 +17,7 @@ import { WhatsAppIcon } from '../components/icons'
 
 export default function Home() {
   const [open, setOpen] = useState(null)
-  useSeo({
-    title: 'Brownie Bakers | Cakes, Brownies & Desserts in Bodi, Chinnamanur & Cumbum',
-    description:
-      'Brownie Bakers, Theni district since 2021: signature cakes, brownies, desserts, pizzas and burgers. See the full menu with prices and order on WhatsApp from Bodinayakkanur, Chinnamanur or Cumbum.',
-    path: '/',
-  })
+  useSeo(seo.home)
 
   return (
     <>
@@ -87,7 +84,8 @@ function Hero() {
 }
 
 function Signature({ onOpen }) {
-  const items = signatureIds.map((id) => byId[id])
+  useCatalog()
+  const items = signatureIds.map((id) => byId[id]).filter(shown)
   return (
     <section className="section signature" aria-labelledby="sig-title">
       <div className="wrap">
@@ -117,7 +115,7 @@ function Story() {
         <Reveal className="story__year">
           <span className="story__since">since</span>
           <span className="story__num">2021</span>
-          <img src="/brand/logo-192.png" width="120" height="120" alt="Brownie Baker's logo" loading="lazy" />
+          <img src="/brand/logo-192.webp" width="120" height="120" alt="Brownie Baker's logo" loading="lazy" />
         </Reveal>
         <div className="story__text">
           <Reveal>

@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ImagePlus, X } from 'lucide-react'
 import { menu } from '../data/menu'
+import { logToServer, newRef, shown, useCatalog } from '../lib/catalog'
 import { branches, branchById } from '../data/locations'
 import { priceLabel } from '../lib/format'
 import { customCakeMessage, waLink } from '../lib/whatsapp'
 import useSeo from '../lib/useSeo'
+import { pages as seo } from '../data/seo'
 import { Reveal } from '../components/Bits'
 import { Underline } from '../components/Doodles'
 import { WhatsAppIcon } from '../components/icons'
@@ -33,12 +35,7 @@ function matchType(raw) {
 }
 
 export default function CustomCakes() {
-  useSeo({
-    title: 'Custom Cakes | Photo, Barbie, Theme & Tiered Cakes | Brownie Bakers',
-    description:
-      'Order a custom birthday or celebration cake from Brownie Bakers in Bodinayakkanur, Chinnamanur and Cumbum: photo cakes, Barbie, cartoon, unicorn, tiered, pinata, fondant and bento cakes.',
-    path: '/custom-cakes',
-  })
+  useSeo(seo.customCakes)
   const [params] = useSearchParams()
   const today = new Date().toISOString().slice(0, 10)
   const [f, setF] = useState({ name: '', phone: '', type: matchType(params.get('type')), flavour: '', weight: '1 kg', date: '', method: 'Pickup from the branch', branch: '', message: '' })
@@ -46,7 +43,8 @@ export default function CustomCakes() {
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(null)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
-  const customItems = useMemo(() => menu.filter((i) => i.category === 'custom-cakes'), [])
+  const { version } = useCatalog()
+  const customItems = useMemo(() => menu.filter((i) => i.category === 'custom-cakes' && shown(i)), [version])
 
   useEffect(() => {
     const t = matchType(params.get('type'))
@@ -79,6 +77,7 @@ export default function CustomCakes() {
     const branch = branchById[f.branch]
     const link = waLink(branch.whatsapp, customCakeMessage({ ...f, name: f.name.trim(), branch, hasImage: !!image }))
     window.open(link, '_blank', 'noopener')
+    logToServer({ website: e.currentTarget.website?.value || '', kind: 'enquiry', ref: newRef(), name: f.name.trim(), phone: f.phone, type: f.type, flavour: f.flavour, weight: f.weight || '', date: f.date, branch: f.branch, method: f.method || '', message: f.message || '', hasImage: !!image })
     setSent({ branch, link })
     document.getElementById('enquiry')?.scrollIntoView({ block: 'start' })
   }
@@ -154,6 +153,7 @@ export default function CustomCakes() {
             </div>
           ) : (
             <form className="form" onSubmit={submit} noValidate>
+              <input type="text" name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <div className="form__two">
                 <Field id="c-name" label="Your name" error={errors.name}>
                   <input id="c-name" value={f.name} onChange={set('name')} autoComplete="name" aria-invalid={!!errors.name} />

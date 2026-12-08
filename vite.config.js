@@ -8,14 +8,6 @@ export default defineConfig(({ mode }) => {
   process.env.VITE_SITE_URL ||= env.VITE_SITE_URL || 'https://browniebakers.example'
   return {
   plugins: [react()],
-  server: {
-    // changeOrigin: false keeps the browser's Host header, so the server's same-origin
-    // CSRF check sees localhost:5173 on both sides instead of blocking every POST in dev.
-    proxy: {
-      '/api': { target: 'http://localhost:3000', changeOrigin: false },
-      '/uploads': { target: 'http://localhost:3000', changeOrigin: false },
-    },
-  },
   build: {
     target: 'es2019',
     cssCodeSplit: true,

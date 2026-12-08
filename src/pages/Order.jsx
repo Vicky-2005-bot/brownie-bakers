@@ -5,7 +5,9 @@ import { useCart } from '../lib/cart'
 import { branches, branchById } from '../data/locations'
 import { rupees } from '../lib/format'
 import { orderMessage, waLink, branchHello } from '../lib/whatsapp'
+import { logToServer, newRef } from '../lib/catalog'
 import useSeo from '../lib/useSeo'
+import { pages as seo } from '../data/seo'
 import { Qty } from '../components/Bits'
 import { WhatsAppIcon } from '../components/icons'
 import { payment } from '../data/payment'
@@ -15,7 +17,7 @@ import { payment } from '../data/payment'
  * goes to the chosen branch on WhatsApp, and the branch confirms the total and payment.
  */
 export default function Order() {
-  useSeo({ title: 'Your order | Brownie Bakers', description: 'Review your Brownie Bakers order and send it to your branch on WhatsApp.', path: '/order' })
+  useSeo(seo.order)
   const cart = useCart()
   const [f, setF] = useState({ name: '', phone: '', branch: '', method: 'Pickup from the branch', when: '', notes: '' })
   const [errors, setErrors] = useState({})
@@ -73,10 +75,11 @@ export default function Order() {
       return
     }
     const branch = branchById[f.branch]
-    const ref = `BB-${String(Date.now()).slice(-6)}`
+    const ref = newRef()
     const text = orderMessage({ ...f, ref, payByUpi: payment.enabled, name: f.name.trim(), branch, lines: cart.lines, subtotal: cart.subtotal, gstExtra: cart.gstExtra, gstUnconfirmed: cart.gstUnconfirmed })
     const link = waLink(branch.whatsapp, text)
     window.open(link, '_blank', 'noopener')
+    logToServer({ website: e.currentTarget.website?.value || '', kind: 'order', ref, name: f.name.trim(), phone: f.phone || '', branch: f.branch, method: f.method || '', when: f.when || '', notes: f.notes || '', lines: cart.lines.map((l) => ({ id: l.id, size: l.size, qty: l.qty })) })
     setSent({ branch, link, ref, subtotal: cart.subtotal, gstPending: cart.gstExtra || cart.gstUnconfirmed })
     window.scrollTo(0, 0)
   }
@@ -114,6 +117,7 @@ export default function Order() {
         </section>
 
         <form className="form order__form" onSubmit={submit} noValidate>
+          <input type="text" name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <h2 className="h3">Your details</h2>
           <Field id="o-name" label="Your name" error={errors.name}>
             <input id="o-name" value={f.name} onChange={set('name')} autoComplete="name" required aria-invalid={!!errors.name} />

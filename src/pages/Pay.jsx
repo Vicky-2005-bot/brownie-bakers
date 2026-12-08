@@ -6,6 +6,7 @@ import { upiFor, upiLink } from '../data/payment'
 import { rupees } from '../lib/format'
 import { waLink } from '../lib/whatsapp'
 import useSeo from '../lib/useSeo'
+import { pages as seo } from '../data/seo'
 import { WhatsAppIcon } from '../components/icons'
 import { Underline } from '../components/Doodles'
 import { Field } from './Order'
@@ -15,11 +16,7 @@ import { Field } from './Order'
  * confirmed and open a UPI app. Links like /pay?branch=cumbum&amount=320&ref=BB-123456 prefill it.
  */
 export default function Pay() {
-  useSeo({
-    title: 'Pay Online by UPI | Brownie Bakers',
-    description: 'Pay for your Brownie Bakers order by UPI: GPay, PhonePe, Paytm or BHIM. Scan the QR or pay the amount your branch confirmed.',
-    path: '/pay',
-  })
+  useSeo(seo.pay)
   const [params] = useSearchParams()
   const [branchId, setBranchId] = useState(branchById[params.get('branch')] ? params.get('branch') : '')
   const [amount, setAmount] = useState(params.get('amount') || '')

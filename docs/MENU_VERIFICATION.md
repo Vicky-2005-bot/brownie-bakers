@@ -57,3 +57,8 @@ The menu card prints "GST extra" on some pages only. The website never calculate
 - Character cakes on the card (Barbie, Hello Kitty, Ben 10, Cars) can raise trademark problems. The site uses generic themes (lion, dinosaur, ocean, unicorn) in the gallery. "Barbie cake" is kept as an item name because it is on the menu card; the owner should decide.
 - **No own photo yet:** all cheesecakes, pana cotta, pizzas, most brownies, mousse flavours, pastries, milkshakes, mojitos, burgers, sandwiches and fries (they share one section photo or show none).
 - Photo files live in `public/assets/products/` (named by item id), `public/assets/menu/` and `public/assets/gallery/`. To add a photo, save it as `<item-id>.webp` and set `image: img('<item-id>')` in `src/data/menu.js`.
+
+## Policies (owner to confirm before launch)
+
+- `/terms`: cancellation and refund rule ("refund if cancelled before preparation starts, none after") is a draft. Confirm or change it.
+- `/privacy`: orders are kept for 12 months, then deleted. Confirm the period (the server deletes older orders automatically; change it in netlify/functions/api.mjs).

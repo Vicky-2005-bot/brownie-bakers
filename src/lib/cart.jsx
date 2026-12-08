@@ -1,9 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react'
 import { byId } from '../data/menu'
+import { useCatalog } from './catalog'
 
 /**
  * Cart kept in the visitor's browser (localStorage). Nothing is sent anywhere until the
- * visitor chooses to send their order on WhatsApp from the Order page.
+ * visitor sends their order on WhatsApp from the Order page (a copy is then logged for the bakery).
  * A line is one product in one size; prices are looked up from menu.js, never stored.
  */
 const KEY = 'bb-cart-v1'
@@ -51,13 +52,16 @@ export function unitPrice(item, size) {
 export function CartProvider({ children }) {
   const [lines, dispatch] = useReducer(reducer, undefined, load)
   const [open, setOpen] = useState(false)
+  const { version } = useCatalog() // live prices / sold out from the admin
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(lines))
   }, [lines])
 
   const value = useMemo(() => {
-    const detailed = lines.map((l) => {
+    // Items the bakery marked sold out or hidden drop out of the order; the rest use live prices.
+    const usable = lines.filter((l) => byId[l.id]?.available && !byId[l.id].hidden && unitPrice(byId[l.id], l.size) != null)
+    const detailed = usable.map((l) => {
       const item = byId[l.id]
       const unit = unitPrice(item, l.size)
       return { ...l, item, unit, total: unit * l.qty }
@@ -78,7 +82,7 @@ export function CartProvider({ children }) {
       open,
       setOpen,
     }
-  }, [lines, open])
+  }, [lines, open, version])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

@@ -1,16 +1,26 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
-Sitemap: https://browniebakers.example/sitemap.xml
+Sitemap: https://SITE_URL/sitemap.xml

@@ -43,7 +43,7 @@ export default function Header() {
     <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="header__inner wrap">
         <Link to="/" className="brand" aria-label="Brownie Bakers, home">
-          <img src="/brand/logo-96.png" srcSet="/brand/logo-96.png 1x, /brand/logo-192.png 2x" width="46" height="46" alt="" />
+          <img src="/brand/logo-96.webp" srcSet="/brand/logo-96.webp 1x, /brand/logo-192.webp 2x" width="46" height="46" alt="" />
           <span className="brand__name">Brownie Bakers</span>
         </Link>
 

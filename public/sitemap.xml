@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace browniebakers.example with the real domain before launch. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://browniebakers.example/</loc></url>
-  <url><loc>https://browniebakers.example/menu</loc></url>
-  <url><loc>https://browniebakers.example/custom-cakes</loc></url>
-  <url><loc>https://browniebakers.example/pay</loc></url>
-  <url><loc>https://browniebakers.example/privacy</loc></url>
-</urlset>

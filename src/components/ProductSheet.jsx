@@ -78,7 +78,9 @@ function Sheet({ item, onClose }) {
           <p className="sheet__fine">{gstNote(item)}</p>
           {item.note && <p className="sheet__fine sheet__fine--note">{item.note}</p>}
 
-          {canAddToCart(item) ? (
+          {!item.available && !item.enquiry ? (
+            <p className="sheet__buy"><span className="soldout">Sold out today</span> Please check again tomorrow or ask the branch on WhatsApp.</p>
+          ) : canAddToCart(item) ? (
             <div className="sheet__buy">
               <Qty value={qty} onChange={setQty} label={`Quantity of ${item.name}`} />
               <button

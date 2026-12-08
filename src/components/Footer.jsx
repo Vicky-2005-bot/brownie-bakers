@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="footer" id="contact">
       <div className="wrap footer__grid">
         <div className="footer__brand">
-          <img src="/brand/logo-192.png" width="88" height="88" alt="Brownie Baker's logo" loading="lazy" />
+          <img src="/brand/logo-192.webp" width="88" height="88" alt="Brownie Baker's logo" loading="lazy" />
           <p className="footer__line">Bringing affordable delights to Tamil Nadu since {business.established}.</p>
           <a className="footer__ig" href={business.instagram} target="_blank" rel="noopener noreferrer">
             <InstagramIcon size={18} /> {business.instagramHandle}
@@ -48,6 +48,7 @@ export default function Footer() {
       <div className="wrap footer__base">
         <p>© {new Date().getFullYear()} Brownie Bakers. Estd {business.established}.</p>
         <Link to="/privacy">Privacy</Link>
+        <Link to="/terms">Terms &amp; refunds</Link>
       </div>
     </footer>
   )

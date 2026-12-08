@@ -6,11 +6,14 @@ import '@fontsource-variable/instrument-sans/wght.css'
 import '@fontsource/caveat/latin-500.css'
 import './styles/site.css'
 import App from './App'
+import { CatalogProvider } from './lib/catalog'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <CatalogProvider>
+        <App />
+      </CatalogProvider>
     </BrowserRouter>
   </StrictMode>
 )

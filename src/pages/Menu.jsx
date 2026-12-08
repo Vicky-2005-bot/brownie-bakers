@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { Plus, Search, X } from 'lucide-react'
 import { menu, canAddToCart } from '../data/menu'
+import { shown, useCatalog } from '../lib/catalog'
 import { categories, groups } from '../data/categories'
 import { useCart } from '../lib/cart'
 import { priceLabel, rupees } from '../lib/format'
 import useSeo from '../lib/useSeo'
+import { pages as seo } from '../data/seo'
 import ProductCard from '../components/ProductCard'
 import ProductSheet from '../components/ProductSheet'
 import { DietMark } from '../components/icons'
@@ -16,12 +18,7 @@ const PHOTO_SECTIONS = new Set(['signature-cakes', 'nuts-cakes', 'chocolate-cake
 const DIET_SECTIONS = new Set(['burgers', 'veg-pizzas', 'non-veg-pizzas', 'veg-sandwiches', 'non-veg-sandwiches', 'fries'])
 
 export default function Menu() {
-  useSeo({
-    title: 'Menu & Prices | Brownie Bakers Cakes, Desserts, Pizza & Burgers',
-    description:
-      'The full Brownie Bakers menu with prices: signature, chocolate and fresh cream cakes in ½ kg and 1 kg, custom cakes, brownies, cheesecakes, milkshakes, pizzas, burgers, sandwiches and fries.',
-    path: '/menu',
-  })
+  useSeo(seo.menu)
   const [query, setQuery] = useState('')
   const [diet, setDiet] = useState('all')
   const [open, setOpen] = useState(null)
@@ -29,15 +26,17 @@ export default function Menu() {
   const [params, setParams] = useSearchParams()
   const view = params.get('view') === 'card' ? 'card' : 'list'
 
+  const { version } = useCatalog()
   const q = query.trim().toLowerCase()
   const visible = useMemo(
     () =>
       menu.filter(
         (i) =>
+          shown(i) &&
           (!q || i.name.toLowerCase().includes(q) || i.category.replace(/-/g, ' ').includes(q)) &&
           (diet === 'all' || i.diet === diet)
       ),
-    [q, diet]
+    [q, diet, version]
   )
   const sections = categories.map((c) => ({ ...c, items: visible.filter((i) => i.category === c.id) })).filter((c) => c.items.length)
 
@@ -178,7 +177,7 @@ function ListSection({ section, onOpen }) {
               {isPizza ? (
                 <span className="row__sizes">
                   {item.pricing.sizes.map((sz) => (
-                    <button key={sz.label} type="button" className="row__size" onClick={() => add(item.id, sz.label)} aria-label={`Add ${item.name}, ${sz.label}, ${rupees(sz.price)}`}>
+                    <button key={sz.label} type="button" className="row__size" disabled={!item.available} onClick={() => add(item.id, sz.label)} aria-label={`Add ${item.name}, ${sz.label}, ${rupees(sz.price)}`}>
                       <span className="row__szl">{sz.label.split(' ').pop()}</span>{rupees(sz.price)}
                     </button>
                   ))}
@@ -186,6 +185,7 @@ function ListSection({ section, onOpen }) {
               ) : (
                 <>
                   <span className="row__price">{priceLabel(item)}</span>
+                  {!item.available && !item.enquiry && <span className="soldout">Sold out</span>}
                   {canAddToCart(item) && (
                     <button type="button" className="row__add" onClick={() => add(item.id, null)} aria-label={`Add ${item.name} to your order`}>
                       <Plus size={16} />
@@ -196,6 +196,7 @@ function ListSection({ section, onOpen }) {
             </li>
           ))}
         </ul>
+        {isPizza && section.items.some((i) => !i.available) && <p className="mlist__hint">Greyed-out pizzas are sold out today.</p>}
         {isPizza && <p className="mlist__hint">Tap a price to add that size.</p>}
       </div>
     </div>
