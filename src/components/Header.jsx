@@ -12,6 +12,7 @@ const links = [
   { to: '/menu', label: 'Explore Menu' },
   { to: '/custom-cakes', label: 'Custom Cakes' },
   { to: '/#locations', label: 'Our Locations' },
+  { to: '/pay', label: 'Pay Online' },
   { to: '/#contact', label: 'Contact' },
 ]
 

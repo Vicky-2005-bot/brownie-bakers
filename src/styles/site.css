@@ -115,7 +115,7 @@ p:last-child { margin-bottom: 0; }
 .brand img { width: 46px; height: 46px; }
 .brand__name { font-family: var(--f-display); font-size: 1.22rem; letter-spacing: -0.01em; }
 .nav { display: flex; gap: 4px; margin-left: auto; }
-.nav a { position: relative; padding: 8px 11px; font-size: 0.93rem; font-weight: 500; text-decoration: none; color: var(--ink-soft); border-radius: 6px; }
+.nav a { position: relative; white-space: nowrap; padding: 8px 10px; font-size: 0.93rem; font-weight: 500; text-decoration: none; color: var(--ink-soft); border-radius: 6px; }
 .nav a:hover { color: var(--roast); }
 .nav a.is-active { color: var(--roast); }
 .nav a.is-active::after { content: ''; position: absolute; left: 11px; right: 11px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--mustard); }
@@ -131,7 +131,7 @@ p:last-child { margin-bottom: 0; }
 .mobile-nav__cta { margin-top: 22px; align-self: flex-start; }
 .mobile-nav__ig { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-bottom: 28px; color: var(--tan); text-decoration: none; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .nav { display: none; }
   .burger { display: grid; }
   .header__actions { margin-left: auto; }
@@ -548,3 +548,14 @@ a[href^='tel:'] { white-space: nowrap; }
 .pay .stack-actions { margin: 8px 0 0; }
 .btn.is-disabled { opacity: 0.45; pointer-events: none; }
 @media (max-width: 640px) { .pay__grid { grid-template-columns: 1fr; } .pay__qr img { max-width: 220px; } }
+
+/* ---------- pay online page ---------- */
+.pay-page__body { padding-bottom: clamp(64px, 9vw, 112px); }
+.pay__grid--page { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: stretch; }
+.pay--qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.pay--qr img { width: 100%; max-width: 260px; border: 1px solid var(--line); border-radius: 8px; image-rendering: pixelated; }
+.pay--qr .hand { margin: 0; color: var(--tomato); font-size: 1.25rem; }
+.pay--qr .pay__id { width: 100%; max-width: 380px; text-align: left; }
+.pay__form .btn--block { white-space: normal; text-align: center; min-height: 52px; }
+.pay-page__more { margin-top: 30px; color: var(--ink-soft); }
+@media (max-width: 760px) { .pay__grid--page { grid-template-columns: 1fr; } }

@@ -22,6 +22,7 @@ export default function Footer() {
           <Link to="/menu?view=card">Menu card</Link>
           <Link to="/custom-cakes">Custom Cakes</Link>
           <Link to="/order">Your order</Link>
+          <Link to="/pay">Pay online</Link>
         </nav>
 
         <div className="footer__col">

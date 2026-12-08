@@ -9,11 +9,12 @@ import Home from './pages/Home'
 import Menu from './pages/Menu'
 import CustomCakes from './pages/CustomCakes'
 import Order from './pages/Order'
+import Pay from './pages/Pay'
 import Privacy from './pages/Privacy'
 import NotFound from './pages/NotFound'
 
 /**
- * Storefront only. Ordering goes to the branch on WhatsApp; there is no online payment.
+ * Storefront only. Orders go to the branch on WhatsApp; customers can pay by UPI on /pay.
  * The old server, admin panel and Razorpay checkout are parked (phase 2, owner approval needed).
  */
 export default function App() {
@@ -37,6 +38,7 @@ export default function App() {
             <Route path="menu" element={<Menu />} />
             <Route path="custom-cakes" element={<CustomCakes />} />
             <Route path="order" element={<Order />} />
+            <Route path="pay" element={<Pay />} />
             <Route path="privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

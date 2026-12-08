@@ -8,11 +8,10 @@ import { orderMessage, waLink, branchHello } from '../lib/whatsapp'
 import useSeo from '../lib/useSeo'
 import { Qty } from '../components/Bits'
 import { WhatsAppIcon } from '../components/icons'
-import PaySection from '../components/PaySection'
 import { payment } from '../data/payment'
 
 /**
- * Order review and WhatsApp hand-off. No payment is taken on the website: the order
+ * Order review and WhatsApp hand-off. No payment is taken here (UPI is on /pay): the order
  * goes to the chosen branch on WhatsApp, and the branch confirms the total and payment.
  */
 export default function Order() {
@@ -26,17 +25,20 @@ export default function Order() {
   if (sent) {
     return (
       <div className="page wrap page--narrow">
-        <p className="eyebrow">Step 1 · Order sent to WhatsApp</p>
+        <p className="eyebrow">Order sent to WhatsApp</p>
         <h1 className="h1">Almost done: press send in WhatsApp</h1>
         <p className="lead">
           We opened WhatsApp with your order for <strong>{sent.branch.name}</strong>. Press send there.
           Your order is confirmed once the branch replies with the final amount.
+          Your order reference is <strong>{sent.ref}</strong>.
         </p>
         <div className="stack-actions">
           <a className="btn btn--accent" href={sent.link} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> Open WhatsApp again</a>
+          {payment.enabled && (
+            <Link to={`/pay?branch=${sent.branch.id}&ref=${sent.ref}`} className="btn btn--outline">Pay online by UPI</Link>
+          )}
           <button type="button" className="btn btn--outline" onClick={() => { cart.clear(); setSent(null) }}>Start a new order</button>
         </div>
-        {payment.enabled && <PaySection branch={sent.branch} subtotal={sent.subtotal} gstPending={sent.gstPending} orderRef={sent.ref} />}
       </div>
     )
   }
@@ -105,7 +107,7 @@ export default function Order() {
             <p className="drawer__sub"><span>Subtotal</span><strong>{rupees(cart.subtotal)}</strong></p>
             <p className="drawer__fine">
               {cart.gstExtra ? 'GST is extra on items marked “GST extra”. ' : ''}
-              The branch confirms the final amount and delivery on WhatsApp.{payment.enabled ? ' Then you can pay by UPI on the next screen, or pay at the branch.' : ' Pay at the branch.'}
+              The branch confirms the final amount and delivery on WhatsApp.{payment.enabled ? ' Then pay on our Pay Online page or at the branch.' : ' Pay at the branch.'}
             </p>
             <Link to="/menu" className="text-link">Add more from the menu</Link>
           </div>
