@@ -2,7 +2,7 @@
 // title, description, canonical and Open Graph tags (so search engines and WhatsApp/Instagram
 // link previews see them without running JavaScript), then writes sitemap.xml, robots.txt and
 // the Netlify routing rules. NOINDEX=1 keeps the whole site out of search (owner preview).
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { loadEnv } from 'vite'
 import { pages } from '../src/data/seo.js'
 
@@ -35,9 +35,8 @@ function render(page) {
 }
 
 for (const page of Object.values(pages)) {
-  const dir = page.path === '/' ? 'dist' : `dist${page.path}`
-  mkdirSync(dir, { recursive: true })
-  writeFileSync(`${dir}/index.html`, render(page))
+  // /menu -> dist/menu.html: Netlify serves it at /menu with no trailing-slash redirect, matching the canonical.
+  writeFileSync(page.path === '/' ? 'dist/index.html' : `dist${page.path}.html`, render(page))
 }
 
 // Pages that are files are served as they are; /admin is the app shell; anything else is a real 404.
