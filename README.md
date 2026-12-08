@@ -73,3 +73,7 @@ The earlier Express server, admin panel, order tracking and Razorpay checkout ar
 `src/pages/Track.jsx` and `src/state/`, but they are **not routed or built** into the storefront.
 They come back only if the owner wants online payment and staff order management.
 Server commands (`npm run dev`, `npm start`, `npm test`) are still in `package.json`.
+
+**Deploying the storefront:** use a static host (Netlify or Vercel) with build command `npm run build` and output `dist/`.
+`public/_redirects` (Netlify) and `vercel.json` send every route to the app. Set `VITE_SITE_URL` in the host's environment.
+Do **not** use `render.yaml` or the `Dockerfile` for the storefront: they start the parked phase-2 server.

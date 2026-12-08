@@ -30,7 +30,12 @@ export default function Header() {
   }, [])
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
+    if (menuOpen) document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      document.removeEventListener('keydown', onKey)
+    }
   }, [menuOpen])
 
   return (
@@ -75,7 +80,7 @@ export default function Header() {
           >
             <div className="mobile-nav__top wrap">
               <span className="brand__name">Brownie Bakers</span>
-              <button type="button" className="burger" onClick={() => setMenuOpen(false)} aria-label="Close menu">
+              <button type="button" className="burger" onClick={() => setMenuOpen(false)} aria-label="Close menu" autoFocus>
                 <X size={26} strokeWidth={1.8} />
               </button>
             </div>

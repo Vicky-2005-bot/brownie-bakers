@@ -1,8 +1,16 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import useSeo from '../lib/useSeo'
 
 export default function NotFound() {
   useSeo({ title: 'Page not found | Brownie Bakers', description: 'This page does not exist.' })
+  useEffect(() => {
+    const m = document.createElement('meta')
+    m.name = 'robots'
+    m.content = 'noindex'
+    document.head.appendChild(m)
+    return () => m.remove()
+  }, [])
   return (
     <div className="page wrap page--narrow notfound">
       <p className="hand notfound__hand">oops, crumbs</p>
