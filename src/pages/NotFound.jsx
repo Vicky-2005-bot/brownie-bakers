@@ -1,15 +1,17 @@
-import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import useSeo from '../lib/useSeo'
 
 export default function NotFound() {
-  useEffect(() => { document.title = 'Page not found' }, [])
+  useSeo({ title: 'Page not found | Brownie Bakers', description: 'This page does not exist.' })
   return (
-    <section className="page">
-      <div className="container narrow">
-        <p className="eyebrow">404</p>
-        <h1 className="display-2 page__title">This page is not on the menu</h1>
-        <p className="lead">The link may be old or mistyped.</p>
-        <a href="/" className="btn btn--dark" style={{ marginTop: 28 }}>Back to home</a>
+    <div className="page wrap page--narrow notfound">
+      <p className="hand notfound__hand">oops, crumbs</p>
+      <h1 className="h1">This page isn't on the counter</h1>
+      <p className="lead">The link may be old or mistyped.</p>
+      <div className="stack-actions">
+        <Link to="/" className="btn btn--accent">Back to home</Link>
+        <Link to="/menu" className="btn btn--outline">See the menu</Link>
       </div>
-    </section>
+    </div>
   )
 }

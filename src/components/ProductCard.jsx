@@ -1,63 +1,61 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowUpRight, Check, Plus } from 'lucide-react'
-import SmartImage from './SmartImage'
-import OrderLink from './OrderLink'
-import { productEnquiry } from '../utils/whatsapp'
-import { isDev, isDemo } from '../config/site'
-import { useStore } from '../state/StoreContext'
-import { rupees } from '../lib/api'
-import { WhatsAppIcon } from './icons'
+import { Link } from 'react-router-dom'
+import { useCart } from '../lib/cart'
+import { canAddToCart } from '../data/menu'
+import { priceLabel, rupees } from '../lib/format'
+import { SizePicker } from './Bits'
+import { DietMark } from './icons'
 
-export default function ProductCard({ product, variant = 'grid' }) {
-  const { business, canBuy, cart } = useStore()
-  const [added, setAdded] = useState(false)
-  const buyable = canBuy(product)
-  const soldOut = !product.available
-
-  const addToCart = () => {
-    cart.add(product.id)
-    setAdded(true)
-    setTimeout(() => setAdded(false), 1400)
-  }
+/**
+ * Photo card for cakes. Picking ½ kg or 1 kg updates the price straight away.
+ * Custom work (enquiry: true) links to the custom cake form instead of the cart.
+ */
+export default function ProductCard({ item, onOpen, feature = false }) {
+  const { add } = useCart()
+  const sizes = item.pricing.type === 'sizes' ? item.pricing.sizes : null
+  const [size, setSize] = useState(sizes ? sizes[0].label : null)
+  const current = sizes ? sizes.find((s) => s.label === size).price : null
 
   return (
-    <motion.article className={`pcard pcard--${variant}`} whileHover={{ y: -6 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
-      <div className="pcard__media">
-        <SmartImage
-          src={product.image}
-          alt={product.name}
-          label={product.name}
-          width={900}
-          height={1125}
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw"
-        />
-        {soldOut && <span className="pcard__badge">Sold out today</span>}
-        {isDev && !product.verified && <span className="pcard__flag">Placeholder: confirm</span>}
-      </div>
+    <article className={`pcard ${feature ? 'pcard--feature' : ''}`}>
+      <button type="button" className="pcard__photo" onClick={() => onOpen(item)} aria-label={`View ${item.name}`}>
+        {item.image ? (
+          <img src={item.image} alt={item.name} loading="lazy" width="400" height="400" />
+        ) : (
+          <span className="pcard__nophoto">Photo coming soon</span>
+        )}
+        {item.badge && <span className="pcard__badge">{item.badge}</span>}
+      </button>
+
       <div className="pcard__body">
-        <h3 className="pcard__name">{product.name}</h3>
-        <p className="pcard__desc">{product.description}</p>
-        <div className="pcard__foot">
-          <span className="pcard__price">{product.pricePaise != null ? rupees(product.pricePaise) : 'Price on request'}{isDemo && product.pricePaise != null && <small className="pcard__sample"> sample</small>}</span>
-          {buyable ? (
-            <motion.button type="button" className="btn btn--dark btn--sm" onClick={addToCart} whileTap={{ scale: 0.96 }} aria-label={`Add ${product.name} to cart`}>
-              {added ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
-              {added ? 'Added' : 'Add'}
-            </motion.button>
+        <h3 className="pcard__name">
+          <DietMark diet={item.diet} />
+          <button type="button" onClick={() => onOpen(item)}>{item.name}</button>
+        </h3>
+
+        {sizes && sizes.length > 1 && !item.enquiry ? (
+          <SizePicker sizes={sizes} value={size} onChange={setSize} name={item.name} />
+        ) : (
+          <p className="pcard__price">
+            {sizes && sizes.length === 1 && <span className="pcard__unit">{sizes[0].label}</span>}
+            {item.enquiry && item.pricing.type === 'sizes' ? priceLabel(item) : sizes ? rupees(sizes[0].price) : priceLabel(item)}
+            {item.pricing.type === 'addon' && <span className="pcard__unit"> added to the cake price</span>}
+          </p>
+        )}
+
+        <div className="pcard__actions">
+          {canAddToCart(item) ? (
+            <button type="button" className="btn btn--accent btn--sm" onClick={() => add(item.id, size)}>
+              Add{current ? ` · ${rupees(current)}` : ''}
+            </button>
           ) : (
-            <OrderLink
-              href={productEnquiry(product.name, business.whatsappNumber, business.name)}
-              className="btn btn--dark btn--sm"
-              ariaLabel={`Ask about ${product.name} on WhatsApp`}
-              icon={variant === 'grid' ? <WhatsAppIcon size={16} /> : null}
-            >
-              {variant === 'grid' ? 'Enquire' : 'Order'}
-              {variant !== 'grid' && <ArrowUpRight size={16} aria-hidden="true" />}
-            </OrderLink>
+            <Link to={`/custom-cakes?type=${encodeURIComponent(item.name)}#enquiry`} className="btn btn--outline btn--sm">
+              Enquire
+            </Link>
           )}
+          <button type="button" className="link-btn" onClick={() => onOpen(item)}>View product</button>
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }
