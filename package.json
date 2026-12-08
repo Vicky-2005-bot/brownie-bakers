@@ -1,0 +1,38 @@
+{
+  "name": "brownie-bakers",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:web": "vite",
+    "dev:api": "node --watch --env-file-if-exists=.env server/index.js",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js --production",
+    "admin": "node --env-file-if-exists=.env server/scripts-admin.js",
+    "test": "node --test server/test/*.test.js",
+    "backup": "node --env-file-if-exists=.env server/scripts-backup.js",
+    "build:demo": "node scripts/build-demo.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "framer-motion": "^15.0.1",
+    "helmet": "^8.3.0",
+    "lucide-react": "^1.88.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
