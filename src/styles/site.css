@@ -530,3 +530,21 @@ a[href^='tel:'] { white-space: nowrap; }
   .viewer__prev { left: calc(50% - 60px); }
   .viewer__next { right: calc(50% - 60px); }
 }
+
+/* ---------- UPI payment ---------- */
+.pay { margin-top: 34px; padding: clamp(20px, 3vw, 30px); background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.pay__test { margin: 0 0 18px; padding: 8px 12px; border-radius: var(--radius); background: var(--mustard); color: var(--roast); font-weight: 600; font-size: 0.88rem; }
+.pay__grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(20px, 4vw, 36px); align-items: start; }
+.pay__qr { text-align: center; }
+.pay__qr img { width: 100%; max-width: 240px; margin-inline: auto; border: 1px solid var(--line); border-radius: 8px; image-rendering: pixelated; }
+.pay__qr .hand { margin: 8px 0 0; font-size: 1.25rem; color: var(--tomato); }
+.pay__body { display: flex; flex-direction: column; gap: 10px; }
+.pay__body .eyebrow, .pay__body .h3 { margin: 0; }
+.pay__fine { font-size: 0.92rem; color: var(--ink-soft); margin: 0; }
+.pay__id { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 8px 8px 14px; background: var(--oat); border-radius: var(--radius); }
+.pay__id span:first-child { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-soft); }
+.pay__id code { flex: 1; min-width: 0; font-family: var(--f-body); font-weight: 700; font-size: 1.02rem; overflow-wrap: anywhere; }
+.pay__amount { max-width: 300px; margin-top: 6px; }
+.pay .stack-actions { margin: 8px 0 0; }
+.btn.is-disabled { opacity: 0.45; pointer-events: none; }
+@media (max-width: 640px) { .pay__grid { grid-template-columns: 1fr; } .pay__qr img { max-width: 220px; } }

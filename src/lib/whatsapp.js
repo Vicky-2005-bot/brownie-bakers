@@ -8,9 +8,10 @@ export const waLink = (number, text) => `https://wa.me/${String(number).replace(
  * No GST is calculated: the menu says GST is extra but gives no rate, so the branch
  * confirms the final amount.
  */
-export function orderMessage({ name, phone, branch, method, when, notes, lines, subtotal, gstExtra, gstUnconfirmed }) {
+export function orderMessage({ ref, payByUpi, name, phone, branch, method, when, notes, lines, subtotal, gstExtra, gstUnconfirmed }) {
   const out = [
     'Hello Brownie Bakers! I would like to place an order.',
+    ref ? `Order ref: ${ref}` : null,
     '',
     `Name: ${name}`,
     phone ? `Phone: ${phone}` : null,
@@ -25,6 +26,7 @@ export function orderMessage({ name, phone, branch, method, when, notes, lines, 
     gstExtra ? 'GST is extra on some items. Please confirm the final amount.' : null,
     !gstExtra && gstUnconfirmed ? 'Please confirm whether GST applies and the final amount.' : null,
     notes ? `\nNotes: ${notes}` : null,
+    payByUpi ? '\nI would like to pay by UPI once you confirm the total.' : null,
     '',
     'Sent from the Brownie Bakers website.',
   ]

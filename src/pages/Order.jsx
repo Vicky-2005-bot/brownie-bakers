@@ -8,6 +8,8 @@ import { orderMessage, waLink, branchHello } from '../lib/whatsapp'
 import useSeo from '../lib/useSeo'
 import { Qty } from '../components/Bits'
 import { WhatsAppIcon } from '../components/icons'
+import PaySection from '../components/PaySection'
+import { payment } from '../data/payment'
 
 /**
  * Order review and WhatsApp hand-off. No payment is taken on the website: the order
@@ -24,7 +26,7 @@ export default function Order() {
   if (sent) {
     return (
       <div className="page wrap page--narrow">
-        <p className="eyebrow">Order sent to WhatsApp</p>
+        <p className="eyebrow">Step 1 · Order sent to WhatsApp</p>
         <h1 className="h1">Almost done: press send in WhatsApp</h1>
         <p className="lead">
           We opened WhatsApp with your order for <strong>{sent.branch.name}</strong>. Press send there.
@@ -34,6 +36,7 @@ export default function Order() {
           <a className="btn btn--accent" href={sent.link} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> Open WhatsApp again</a>
           <button type="button" className="btn btn--outline" onClick={() => { cart.clear(); setSent(null) }}>Start a new order</button>
         </div>
+        {payment.enabled && <PaySection branch={sent.branch} subtotal={sent.subtotal} gstPending={sent.gstPending} orderRef={sent.ref} />}
       </div>
     )
   }
@@ -68,10 +71,11 @@ export default function Order() {
       return
     }
     const branch = branchById[f.branch]
-    const text = orderMessage({ ...f, name: f.name.trim(), branch, lines: cart.lines, subtotal: cart.subtotal, gstExtra: cart.gstExtra, gstUnconfirmed: cart.gstUnconfirmed })
+    const ref = `BB-${String(Date.now()).slice(-6)}`
+    const text = orderMessage({ ...f, ref, payByUpi: payment.enabled, name: f.name.trim(), branch, lines: cart.lines, subtotal: cart.subtotal, gstExtra: cart.gstExtra, gstUnconfirmed: cart.gstUnconfirmed })
     const link = waLink(branch.whatsapp, text)
     window.open(link, '_blank', 'noopener')
-    setSent({ branch, link })
+    setSent({ branch, link, ref, subtotal: cart.subtotal, gstPending: cart.gstExtra || cart.gstUnconfirmed })
     window.scrollTo(0, 0)
   }
 
@@ -101,7 +105,7 @@ export default function Order() {
             <p className="drawer__sub"><span>Subtotal</span><strong>{rupees(cart.subtotal)}</strong></p>
             <p className="drawer__fine">
               {cart.gstExtra ? 'GST is extra on items marked “GST extra”. ' : ''}
-              The branch confirms the final amount, delivery and payment on WhatsApp. No payment is taken on this website.
+              The branch confirms the final amount and delivery on WhatsApp.{payment.enabled ? ' Then you can pay by UPI on the next screen, or pay at the branch.' : ' Pay at the branch.'}
             </p>
             <Link to="/menu" className="text-link">Add more from the menu</Link>
           </div>
