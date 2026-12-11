@@ -73,9 +73,9 @@ function Hero({ onOpen }) {
           </motion.p>
           <h1 id="hero-h" className="hero__title">
             {words.map((w, n) => (
-              <span key={n} className="hero__line"><motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.1 + n * 0.08, ease }}>{w}</motion.span></span>
+              <span key={n} className="hero__line"><motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.1 + n * 0.08, ease }}>{w}</motion.span>{' '}</span>
             ))}
-            <span className="hero__line"><motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.34, ease }}><em>brownies,</em></motion.span></span>
+            <span className="hero__line"><motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.34, ease }}><em>brownies,</em></motion.span>{' '}</span>
             <span className="hero__line"><motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.42, ease }}>baked in Theni.</motion.span></span>
           </h1>
           <motion.p className="hero__lead" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55, ease }}>
