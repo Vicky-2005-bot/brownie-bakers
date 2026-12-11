@@ -85,7 +85,7 @@ function Sheet({ item, onClose }) {
               <Qty value={qty} onChange={setQty} label={`Quantity of ${item.name}`} />
               <button
                 type="button"
-                className="btn btn--accent"
+                className="btn btn--primary"
                 onClick={() => {
                   add(item.id, size, qty)
                   onClose()
@@ -96,7 +96,7 @@ function Sheet({ item, onClose }) {
             </div>
           ) : (
             <div className="sheet__buy">
-              <Link to={`/custom-cakes?type=${encodeURIComponent(item.name)}#enquiry`} className="btn btn--accent" onClick={onClose}>
+              <Link to={`/custom-cakes?type=${encodeURIComponent(item.name)}#enquiry`} className="btn btn--primary" onClick={onClose}>
                 Send a cake enquiry
               </Link>
             </div>

@@ -17,8 +17,8 @@ export default function NotFound() {
       <h1 className="h1">This page isn't on the counter</h1>
       <p className="lead">The link may be old or mistyped.</p>
       <div className="stack-actions">
-        <Link to="/" className="btn btn--accent">Back to home</Link>
-        <Link to="/menu" className="btn btn--outline">See the menu</Link>
+        <Link to="/" className="btn btn--primary">Back to home</Link>
+        <Link to="/menu" className="btn btn--secondary">See the menu</Link>
       </div>
     </div>
   )

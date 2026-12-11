@@ -1,0 +1,7 @@
+[
+  { "check": "phone-number", "target": "visit__col.stack-4:nth-of-type(1) > p.visit__phones > a.link:nth-of-type(1)", "reason": "the client's real Bodinayakkanur shop number, printed on its own menu card; customers call it to order" },
+  { "check": "phone-number", "target": "visit__col.stack-4:nth-of-type(1) > p.visit__phones > a.link:nth-of-type(2)", "reason": "the client's second Bodinayakkanur number, printed on its own menu card" },
+  { "check": "phone-number", "target": "visit__col.stack-4:nth-of-type(2) > p.visit__phones", "reason": "the client's real Chinnamanur shop number, printed on its own menu card" },
+  { "check": "phone-number", "target": "visit__col.stack-4:nth-of-type(3) > p.visit__phones", "reason": "the client's real Cumbum shop number, printed on its own menu card" },
+  { "check": "container-edges", "target": "div#root", "reason": "React mounts the app into div#root; inside it the page is header.nav, main of sections and footer.closing, and the phone bar is portalled to body" }
+]

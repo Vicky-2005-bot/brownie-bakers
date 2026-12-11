@@ -1,104 +1,78 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Menu as MenuIcon, ShoppingBag, X } from 'lucide-react'
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../lib/cart'
-import { business } from '../data/locations'
-import { InstagramIcon } from './icons'
+import { categoryById } from '../data/categories'
+import { menu, startingPrice } from '../data/menu'
+import { rupees } from '../lib/format'
+import { ORDER } from '../lib/primary'
 
-const links = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/#story', label: 'Our Story' },
-  { to: '/menu', label: 'Explore Menu' },
-  { to: '/custom-cakes', label: 'Custom Cakes' },
-  { to: '/#locations', label: 'Our Locations' },
-  { to: '/pay', label: 'Pay Online' },
-  { to: '/#contact', label: 'Contact' },
-]
+/* nav-split (taste kit): three words left, the logo on the centre line, the cart and the main action
+   right. system.js wires the phone sheet, Esc and aria-expanded once, after the first render, so the
+   toggle's icon is set as HTML that React leaves alone. */
+const menuCards = ['signature-cakes', 'chocolate-cakes', 'fresh-cream-cakes', 'brownies']
+const fromPrice = (cat) => Math.min(...menu.filter((i) => i.category === cat).map(startingPrice))
+const cross = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+const bars = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+
+/* system.js opens the sheet on its own click listener; if that listener has not run (the kit not
+   loaded yet), this does the same, so the button always says its state. */
+function toggleFallback(btn) {
+  if (btn.getAttribute('aria-expanded') !== btn.dataset.was) return
+  const nav = btn.closest('.nav')
+  const open = !nav.classList.contains('is-open')
+  nav.classList.toggle('is-open', open)
+  document.body.classList.toggle('nav-locked', open)
+  btn.setAttribute('aria-expanded', String(open))
+  btn.innerHTML = open ? cross : bars
+}
 
 export default function Header() {
   const { count, setOpen } = useCart()
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const { pathname, hash } = useLocation()
-
-  useEffect(() => setMenuOpen(false), [pathname, hash])
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
-    if (menuOpen) document.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = ''
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [menuOpen])
+  const { pathname } = useLocation()
+  const here = (p) => (pathname === p ? 'page' : undefined)
+  // the menu panel's photographs load the first time the Menu word is hovered or focused, not with the page
+  const [warm, setWarm] = useState(false)
+  const warmUp = () => setWarm(true)
 
   return (
-    <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="header__inner wrap">
-        <Link to="/" className="brand" aria-label="Brownie Bakers, home">
-          <img src="/brand/logo-96.webp" srcSet="/brand/logo-96.webp 1x, /brand/logo-192.webp 2x" width="46" height="46" alt="" />
-          <span className="brand__name">Brownie Bakers</span>
-        </Link>
-
-        <nav className="nav" aria-label="Main">
-          {links.map((l) => (
-            <NavLink key={l.label} to={l.to} end={l.end} className={({ isActive }) => (isActive && !l.to.includes('#') ? 'is-active' : '')}>
-              {l.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="header__actions">
-          <button type="button" className="cart-btn" onClick={() => setOpen(true)} aria-label={`Open your order, ${count} item${count === 1 ? '' : 's'}`}>
-            <ShoppingBag size={20} strokeWidth={1.8} />
-            {count > 0 && <span className="cart-btn__count">{count}</span>}
-          </button>
-          <Link to="/order" className="btn btn--accent btn--sm header__cta">Order Now</Link>
-          <button type="button" className="burger" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen}>
-            <MenuIcon size={24} strokeWidth={1.8} />
-          </button>
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className="mobile-nav"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-            initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.45, ease: [0.65, 0, 0.35, 1] }}
-          >
-            <div className="mobile-nav__top wrap">
-              <span className="brand__name">Brownie Bakers</span>
-              <button type="button" className="burger" onClick={() => setMenuOpen(false)} aria-label="Close menu" autoFocus>
-                <X size={26} strokeWidth={1.8} />
-              </button>
+    <header className="nav nav--split">
+      <div className="wrap nav__bar">
+        <a className="skip-link" href="#top">Skip to content</a>
+        <nav className="nav__links" aria-label="Main">
+          <div className="nav__item" onMouseEnter={warmUp} onFocus={warmUp}>
+            <Link className="nav__link" to="/menu" aria-current={here('/menu')}>Menu</Link>
+            <div className="nav__menu">
+              <div className="wrap grid">
+                {menuCards.map((id) => {
+                  const c = categoryById[id]
+                  return (
+                    <Link key={id} className="menu-card span-3" to={`/menu#${id}`}>
+                      <div className="panel">{warm && <img className="frame__img" src={c.cover} alt="" width="282" height="212" />}</div>
+                      <span className="t-card">{c.label}</span>
+                      <span className="t-small muted">From {rupees(fromPrice(id))}</span>
+                    </Link>
+                  )
+                })}
+              </div>
             </div>
-            <nav className="mobile-nav__links wrap" aria-label="Main">
-              {links.map((l, i) => (
-                <motion.div key={l.label} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + i * 0.05 }}>
-                  <Link to={l.to}>{l.label}</Link>
-                </motion.div>
-              ))}
-              <Link to="/order" className="btn btn--accent mobile-nav__cta">Order Now</Link>
-            </nav>
-            <a className="mobile-nav__ig wrap" href={business.instagram} target="_blank" rel="noopener noreferrer">
-              <InstagramIcon size={18} /> {business.instagramHandle}
-            </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+          <div className="nav__item"><Link className="nav__link" to="/custom-cakes" aria-current={here('/custom-cakes')}>Custom cakes</Link></div>
+          <div className="nav__item"><Link className="nav__link" to="/#visit">Shops</Link></div>
+        </nav>
+        <Link className="nav__logo" to="/" aria-label="Brownie Bakers, home">
+          <img src="/brand/logo-96.webp" srcSet="/brand/logo-96.webp 1x, /brand/logo-192.webp 2x" width="32" height="32" alt="" />
+          <span>Brownie Bakers</span>
+        </Link>
+        <div className="nav__actions">
+          <button type="button" className="nav__link nav__cart" onClick={() => setOpen(true)} aria-label={`Your order, ${count} item${count === 1 ? '' : 's'}`}>
+            Your order{count > 0 && <span className="nav__count">{count}</span>}
+          </button>
+          <Link className="btn btn--primary" to={ORDER.to}>{ORDER.label}</Link>
+        </div>
+        <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu" dangerouslySetInnerHTML={{ __html: bars }}
+          onClickCapture={(e) => { e.currentTarget.dataset.was = e.currentTarget.getAttribute('aria-expanded') }}
+          onClick={(e) => toggleFallback(e.currentTarget)} />
+      </div>
     </header>
   )
 }

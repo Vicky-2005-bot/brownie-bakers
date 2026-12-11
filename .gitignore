@@ -9,3 +9,7 @@ dist
 /*.png
 dist-demo
 dist-preview
+# taste kit check output (screenshots, Chrome profile, gate crops)
+/shots/
+/.taste-skill/chrome-*/
+/.taste-skill/gate/

@@ -8,7 +8,6 @@ import { waLink } from '../lib/whatsapp'
 import useSeo from '../lib/useSeo'
 import { pages as seo } from '../data/seo'
 import { WhatsAppIcon } from '../components/icons'
-import { Underline } from '../components/Doodles'
 import { Field } from './Order'
 
 /**
@@ -48,7 +47,7 @@ export default function Pay() {
       <header className="menu-hero">
         <div className="wrap">
           <p className="eyebrow">Pay online</p>
-          <h1 className="h1">Pay by <span className="hl">UPI<Underline /></span></h1>
+          <h1 className="h1">Pay by UPI</h1>
           <p className="menu-hero__lead">
             Pay for your order with GPay, PhonePe, Paytm or BHIM. Please pay the amount your branch confirmed on WhatsApp
             (GST is extra on many items), then send us the payment screenshot.
@@ -90,13 +89,13 @@ export default function Pay() {
               <input id="p-ref" value={ref} onChange={(e) => setRef(e.target.value)} placeholder="e.g. BB-123456" maxLength={20} />
             </Field>
 
-            <a className={`btn btn--accent btn--block ${valid ? '' : 'is-disabled'}`} href={valid ? upiLink(upi, value, note) : undefined} aria-disabled={!valid}>
+            <a className={`btn btn--primary btn--block ${valid ? '' : 'is-disabled'}`} href={valid ? upiLink(upi, value, note) : undefined} aria-disabled={!valid}>
               <Smartphone size={18} /> {valid ? `Pay ${rupees(value)} with UPI app` : 'Enter an amount to pay'}
             </a>
             <p className="form__fine">Opens GPay, PhonePe, Paytm or BHIM on your phone with the amount filled in. On a computer, scan the QR with your phone instead.</p>
 
             {branch ? (
-              <a className="btn btn--outline btn--block" href={waLink(branch.whatsapp, paidMsg)} target="_blank" rel="noopener noreferrer">
+              <a className="btn btn--secondary btn--block" href={waLink(branch.whatsapp, paidMsg)} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon size={18} /> I've paid: send screenshot to {branch.name}
               </a>
             ) : (

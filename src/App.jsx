@@ -1,4 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { CartProvider } from './lib/cart'
@@ -8,6 +10,8 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import CartDrawer from './components/CartDrawer'
 import Home from './pages/Home'
+import { ORDER } from './lib/primary'
+
 
 // Home loads with the site; every other page loads its own code when visited.
 const Menu = lazy(() => import('./pages/Menu'))
@@ -58,10 +62,11 @@ export default function App() {
       <CartProvider>
         {notice && <p className="notice-bar" role="status">{notice}</p>}
         <Header />
-        <main id="main">
+        <main id="top">
           <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
           <Routes>
             <Route index element={<Home />} />
+            <Route path="index.html" element={<Home />} />
             <Route path="menu" element={<Menu />} />
             <Route path="custom-cakes" element={<CustomCakes />} />
             <Route path="order" element={<Order />} />
@@ -74,6 +79,13 @@ export default function App() {
         </main>
         <Footer />
         <CartDrawer />
+        {createPortal(
+          <nav className="actionbar" aria-label="Quick actions">
+            <Link className="btn btn--secondary" to="/#visit">Find a shop</Link>
+            <Link className="btn btn--primary" to={ORDER.to}>{ORDER.label}</Link>
+          </nav>,
+          document.body
+        )}
       </CartProvider>
     </MotionConfig>
   )

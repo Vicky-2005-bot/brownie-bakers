@@ -55,7 +55,7 @@ export default function Admin() {
         </nav>
         <div className="admin__who">
           <span>{me}</span>
-          <button type="button" className="btn btn--outline btn--sm" onClick={signOut}><LogOut size={16} /> Sign out</button>
+          <button type="button" className="btn btn--secondary btn--sm" onClick={signOut}><LogOut size={16} /> Sign out</button>
         </div>
       </header>
       <main className="admin__main" id="main">
@@ -116,7 +116,7 @@ function Login({ onIn }) {
           <input id="a-pass" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         </Field>
         {error && <p className="field__error" role="alert">{error}</p>}
-        <button className="btn btn--accent btn--block" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+        <button className="btn btn--primary btn--block" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
         <p className="form__fine">For the bakery owner only. <Link to="/" className="text-link">Back to the website</Link></p>
       </form>
     </main>
@@ -166,7 +166,7 @@ function Orders({ onAuthLost }) {
             {STATUSES.map((s) => <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}
           </select>
         </label>
-        <button type="button" className="btn btn--outline btn--sm" onClick={load}><RefreshCw size={16} /> Refresh</button>
+        <button type="button" className="btn btn--secondary btn--sm" onClick={load}><RefreshCw size={16} /> Refresh</button>
       </div>
       <p className="form__fine">Each order also arrives on the branch WhatsApp. Totals here are before GST.</p>
       <Status msg={msg} />
@@ -330,7 +330,7 @@ function ItemRow({ item, o, onSaved, onMsg }) {
       <div className="aitem__flags">
         <label className="admin__check"><input type="checkbox" checked={soldOut} onChange={(e) => setSoldOut(e.target.checked)} /> Sold out</label>
         <label className="admin__check"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} /> Hide</label>
-        <button type="button" className="btn btn--accent btn--sm" onClick={save} disabled={busy}>Save</button>
+        <button type="button" className="btn btn--primary btn--sm" onClick={save} disabled={busy}>Save</button>
         {changed && <button type="button" className="link-btn" onClick={reset} disabled={busy}>Reset</button>}
       </div>
     </li>
@@ -438,7 +438,7 @@ function Settings() {
         </Field>
       </fieldset>
 
-      <button className="btn btn--accent" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button>
+      <button className="btn btn--primary" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button>
     </form>
   )
 }
@@ -477,7 +477,7 @@ function Account() {
       <Field id="p-again" label="New password again">
         <input id="p-again" type="password" autoComplete="new-password" minLength={10} required value={again} onChange={(e) => setAgain(e.target.value)} />
       </Field>
-      <button className="btn btn--accent">Change password</button>
+      <button className="btn btn--primary">Change password</button>
     </form>
   )
 }

@@ -11,7 +11,6 @@ import { pages as seo } from '../data/seo'
 import ProductCard from '../components/ProductCard'
 import ProductSheet from '../components/ProductSheet'
 import { DietMark } from '../components/icons'
-import { Reveal } from '../components/Bits'
 import MenuCard from '../components/MenuCard'
 
 const PHOTO_SECTIONS = new Set(['signature-cakes', 'nuts-cakes', 'chocolate-cakes', 'special-flavour-cakes', 'fresh-cream-cakes', 'custom-cakes'])
@@ -112,7 +111,7 @@ export default function Menu() {
         {sections.length === 0 && (
           <div className="menu-empty">
             <p>Nothing matches “{query}”.</p>
-            <button type="button" className="btn btn--outline" onClick={() => { setQuery(''); setDiet('all') }}>Show the whole menu</button>
+            <button type="button" className="btn btn--secondary" onClick={() => { setQuery(''); setDiet('all') }}>Show the whole menu</button>
           </div>
         )}
         {sections.map((s) => (
@@ -131,9 +130,9 @@ export default function Menu() {
             {PHOTO_SECTIONS.has(s.id) ? (
               <div className="msec__grid">
                 {s.items.map((item, i) => (
-                  <Reveal key={item.id} delay={(i % 4) * 0.04}>
+                  <div key={item.id}>
                     <ProductCard item={item} onOpen={setOpen} />
-                  </Reveal>
+                  </div>
                 ))}
               </div>
             ) : (
@@ -157,7 +156,7 @@ function ListSection({ section, onOpen }) {
     <div className={`mlist ${section.cover ? 'mlist--cover' : ''}`}>
       {section.cover && (
         <figure className="mlist__cover">
-          <img src={section.cover} alt="" loading="lazy" width="400" height="300" />
+          <img loading="lazy" src={section.cover} alt="" width="400" height="300" />
           <figcaption>Photo from our menu card</figcaption>
         </figure>
       )}

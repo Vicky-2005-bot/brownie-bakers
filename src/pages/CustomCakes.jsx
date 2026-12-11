@@ -8,8 +8,6 @@ import { priceLabel } from '../lib/format'
 import { customCakeMessage, waLink } from '../lib/whatsapp'
 import useSeo from '../lib/useSeo'
 import { pages as seo } from '../data/seo'
-import { Reveal } from '../components/Bits'
-import { Underline } from '../components/Doodles'
 import { WhatsAppIcon } from '../components/icons'
 import { Field } from './Order'
 
@@ -87,11 +85,11 @@ export default function CustomCakes() {
       <header className="menu-hero">
         <div className="wrap">
           <p className="eyebrow">Custom cakes</p>
-          <h1 className="h1">A cake made for <span className="hl">one day<Underline /></span></h1>
+          <h1 className="h1">A cake made for one day</h1>
           <p className="menu-hero__lead">
             Pick a design from the photos below or bring your own idea. Tell us the flavour, weight and date, and the branch replies on WhatsApp with the price.
           </p>
-          <a href="#enquiry" className="btn btn--accent">Start your enquiry</a>
+          <a href="#enquiry" className="btn btn--primary">Start your enquiry</a>
         </div>
       </header>
 
@@ -99,18 +97,18 @@ export default function CustomCakes() {
         <h2 id="g-title" className="sr-only">Designs from our menu card</h2>
         <div className="albums">
           {gallery.map((g) => (
-            <Reveal as="article" key={g.type} className="album">
+            <article key={g.type} className="album">
               <div className="album__head">
                 <h3 className="h3">{g.title}</h3>
                 <p className="hand">{g.note}</p>
               </div>
               <div className="album__photos">
                 {g.imgs.map((src, i) => (
-                  <img key={src} src={`/assets/gallery/${src}.webp`} alt={`${g.title.replace(/s$/, '')}, example ${i + 1}`} loading="lazy" width="300" height="300" />
+                  <img loading="lazy" key={src} src={`/assets/gallery/${src}.webp`} alt={`${g.title.replace(/s$/, '')}, example ${i + 1}`} width="300" height="300" />
                 ))}
               </div>
               <Link to={`?type=${encodeURIComponent(g.type)}#enquiry`} className="text-link">Ask for a {g.type.toLowerCase()}</Link>
-            </Reveal>
+            </article>
           ))}
         </div>
       </section>
@@ -147,8 +145,8 @@ export default function CustomCakes() {
               <p>Press send in WhatsApp to reach <strong>{sent.branch.name}</strong>. The branch replies with the price and confirms the date.</p>
               {image && <p><strong>Please attach your reference photo in the same WhatsApp chat.</strong> Photos cannot be sent from a link.</p>}
               <div className="stack-actions">
-                <a className="btn btn--accent" href={sent.link} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> Open WhatsApp again</a>
-                <button type="button" className="btn btn--outline" onClick={() => setSent(null)}>Edit the enquiry</button>
+                <a className="btn btn--primary" href={sent.link} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> Open WhatsApp again</a>
+                <button type="button" className="btn btn--secondary" onClick={() => setSent(null)}>Edit the enquiry</button>
               </div>
             </div>
           ) : (
@@ -222,7 +220,7 @@ export default function CustomCakes() {
                 <p className="form__fine">You will attach it in the WhatsApp chat after sending. It stays on your phone until then.</p>
                 {errors.image && <p className="field__error" role="alert">{errors.image}</p>}
               </div>
-              <button type="submit" className="btn btn--accent btn--block"><WhatsAppIcon size={18} /> Send enquiry on WhatsApp</button>
+              <button type="submit" className="btn btn--primary btn--block"><WhatsAppIcon size={18} /> Send enquiry on WhatsApp</button>
             </form>
           )}
         </div>

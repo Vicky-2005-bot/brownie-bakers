@@ -45,7 +45,7 @@ export default function CartDrawer() {
             {lines.length === 0 ? (
               <div className="drawer__empty">
                 <p>Nothing here yet.</p>
-                <Link to="/menu" className="btn btn--outline" onClick={() => setOpen(false)}>Browse the menu</Link>
+                <Link to="/menu" className="btn btn--secondary" onClick={() => setOpen(false)}>Browse the menu</Link>
               </div>
             ) : (
               <>
@@ -70,7 +70,7 @@ export default function CartDrawer() {
                 <div className="drawer__foot">
                   <p className="drawer__sub"><span>Subtotal</span><strong>{rupees(subtotal)}</strong></p>
                   <p className="drawer__fine">{gstExtra ? 'GST is extra on some items. ' : ''}The branch confirms the final amount on WhatsApp.</p>
-                  <Link to="/order" className="btn btn--accent btn--block" onClick={() => setOpen(false)}>Review & send order</Link>
+                  <Link to="/order" className="btn btn--primary btn--block" onClick={() => setOpen(false)}>Review & send order</Link>
                 </div>
               </>
             )}

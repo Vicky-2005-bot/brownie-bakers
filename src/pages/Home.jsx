@@ -1,19 +1,24 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, MapPin, Phone } from 'lucide-react'
-import { byId, signatureIds } from '../data/menu'
+import { byId, menu, signatureIds, startingPrice } from '../data/menu'
 import { shown, useCatalog } from '../lib/catalog'
-import { categoryById, exploreTiles } from '../data/categories'
 import { branches, business, tel } from '../data/locations'
 import { waLink, branchHello } from '../lib/whatsapp'
+import { rupees } from '../lib/format'
+import { ORDER } from '../lib/primary'
 import useSeo from '../lib/useSeo'
 import { pages as seo } from '../data/seo'
-import ProductCard from '../components/ProductCard'
 import ProductSheet from '../components/ProductSheet'
-import { Reveal } from '../components/Bits'
-import { Arrow, Sprig, Star, Underline } from '../components/Doodles'
-import { WhatsAppIcon } from '../components/icons'
+import Arrow from '../components/Arrow'
+
+/*
+  Place page (taste kit 2.5). Kind: place · bakery with three shops and an order-on-WhatsApp web shop.
+  Deal: brand colours via start.mjs brand (the client's cream, roast and tomato), Source Serif 4 +
+  Libre Franklin, square, buttons block, nav-split, footer-visit, close-type, rhythm space,
+  type moment name (the close sets Brownie Bakers across the wrap), offer strip, moment word-highlight.
+  Hero: statement (the client's photographs are all under 450px wide: none can fill a hero frame).
+*/
+const fromOf = (cat) => Math.min(...menu.filter((i) => i.category === cat).map(startingPrice))
 
 export default function Home() {
   const [open, setOpen] = useState(null)
@@ -22,231 +27,166 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Signature onOpen={setOpen} />
-      <Story />
-      <Explore />
-      <CustomShowcase />
-      <Locations />
+      <Visit />
+      <Cakes onOpen={setOpen} />
+      <Statement />
+      <Custom />
       <ProductSheet item={open} onClose={() => setOpen(null)} />
     </>
   )
 }
 
 function Hero() {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const yBack = useTransform(scrollYProgress, [0, 1], [0, 90])
-  const yFront = useTransform(scrollYProgress, [0, 1], [0, -60])
-  const spin = useTransform(scrollYProgress, [0, 1], [-8, 40])
-
   return (
-    <section className="hero" ref={ref}>
-      <div className="wrap hero__grid">
-        <div className="hero__copy">
-          <p className="hand hero__towns">Bodi · Chinnamanur · Cumbum</p>
-          <h1 className="hero__title">
-            Made to be <span className="hl">remembered<Underline /></span>.
-          </h1>
+    <section className="hero hero--statement" data-enter aria-labelledby="hero-h">
+      <div className="wrap"><div className="hero-text hero__in">
+        <div>
+          <h1 id="hero-h">Cakes and brownies in Theni district</h1>
           <p className="hero__lead">
-            Cakes, brownies, desserts, pizzas and more from Brownie Bakers, baking in Theni district since {business.established}.
-            Every price on this site comes straight from our menu card.
+            Fresh cream cakes from {rupees(fromOf('fresh-cream-cakes'))} for half a kilo, baked at our three shops in Bodi,
+            Chinnamanur and Cumbum. Order on WhatsApp, collect from the counter.
           </p>
-          <div className="hero__ctas">
-            <Link to="/menu" className="btn btn--accent">Explore Menu <ArrowRight size={18} /></Link>
-            <Link to="/order" className="btn btn--outline">Order Now</Link>
-          </div>
+          <div className="btn-row"><Link className="btn btn--primary" to={ORDER.to}>{ORDER.label}<Arrow /></Link></div>
         </div>
-
-        <div className="hero__art" aria-label="Cakes from the Brownie Bakers menu">
-          <motion.figure className="print print--a" style={{ y: yBack }}>
-            <img src="/assets/products/24k-gold-cake.webp" alt="24K Gold Cake" width="328" height="332" fetchpriority="high" />
-            <figcaption className="hand">24K Gold Cake</figcaption>
-          </motion.figure>
-          <motion.figure className="print print--b" style={{ y: yFront }}>
-            <img src="/assets/products/biscoff-cake.webp" alt="A slice of Biscoff Cake" width="400" height="267" />
-            <figcaption className="hand">Biscoff Cake</figcaption>
-          </motion.figure>
-          <motion.figure className="print print--c" style={{ y: yBack }}>
-            <img src="/assets/products/brownie-truffle-cake.webp" alt="Brownie Truffle" width="400" height="267" />
-            <figcaption className="hand">Brownie Truffle</figcaption>
-          </motion.figure>
-          <motion.div className="stamp" style={{ rotate: spin }} aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
-              <text><textPath href="#ring">BROWNIE BAKERS · THENI · ESTD 2021 ·</textPath></text>
-            </svg>
-            <span>2021</span>
-          </motion.div>
-        </div>
-      </div>
+        <dl className="hero__facts">
+          <div><dt>Baking since</dt><dd>{business.established}</dd></div>
+          <div><dt>Shops</dt><dd>Bodi, Chinnamanur, Cumbum</dd></div>
+          <div><dt>On the menu</dt><dd>{menu.length} cakes, desserts and snacks</dd></div>
+          <div><dt>Pay</dt><dd>At the counter or by UPI</dd></div>
+        </dl>
+      </div></div>
     </section>
   )
 }
 
-function Signature({ onOpen }) {
-  useCatalog()
-  const items = signatureIds.map((id) => byId[id]).filter(shown)
+function Visit() {
   return (
-    <section className="section signature" aria-labelledby="sig-title">
+    <section className="section" id="visit" style={{ '--hm': 2 }} data-place="visit" aria-labelledby="visit-h">
       <div className="wrap">
-        <Reveal className="section__head">
-          <p className="eyebrow">Signature collection</p>
-          <h2 id="sig-title" className="h2">The cakes on the first page of our menu</h2>
-          <Link to="/menu#signature-cakes" className="text-link">All signature cakes <ArrowRight size={16} /></Link>
-        </Reveal>
-        <div className="signature__grid">
-          {items.map((item, i) => (
-            <Reveal key={item.id} delay={i * 0.06} className={i === 0 ? 'signature__lead' : ''}>
-              <ProductCard item={item} onOpen={onOpen} feature={i === 0} />
-            </Reveal>
-          ))}
-          <Arrow className="signature__arrow" />
-          <p className="hand signature__note">pick ½ kg or 1 kg,<br />the price changes with it</p>
+        <div className="section-head">
+          <h2 id="visit-h">Three shops in Theni district</h2>
+          <p>Walk in, or send your order on WhatsApp and collect it from the counter.</p>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function Story() {
-  return (
-    <section className="story" id="story" aria-labelledby="story-title">
-      <div className="wrap story__grid">
-        <Reveal className="story__year">
-          <span className="story__since">since</span>
-          <span className="story__num">2021</span>
-          <img src="/brand/logo-192.webp" width="120" height="120" alt="Brownie Baker's logo" loading="lazy" />
-        </Reveal>
-        <div className="story__text">
-          <Reveal>
-            <p className="eyebrow eyebrow--light">Our story</p>
-            <h2 id="story-title" className="h2 h2--light">Bringing affordable delights to Tamil Nadu</h2>
-            <p className="story__lead">
-              Brownie Bakers opened in {business.established} and now bakes from three outlets in Theni district:
-              Bodinayakkanur, Chinnamanur and Cumbum. Cakes and brownies sit next to pizzas, burgers,
-              sandwiches and shakes, so there is something on the counter for every visit.
-            </p>
-          </Reveal>
-          <div className="story__pair">
-            <Reveal as="blockquote" className="story__quote" delay={0.05}>
-              <p className="story__label">Our vision</p>
-              <p>{business.vision}</p>
-            </Reveal>
-            <Reveal as="blockquote" className="story__quote" delay={0.12}>
-              <p className="story__label">Our mission</p>
-              <p>{business.mission}</p>
-            </Reveal>
-          </div>
-        </div>
-        <Sprig className="story__sprig" />
-      </div>
-    </section>
-  )
-}
-
-function Explore() {
-  return (
-    <section className="section explore" aria-labelledby="explore-title">
-      <div className="wrap">
-        <Reveal className="section__head">
-          <p className="eyebrow">Explore the menu</p>
-          <h2 id="explore-title" className="h2">What are you in the mood for?</h2>
-        </Reveal>
-        <ul className="tiles">
-          {exploreTiles.map((t, i) => {
-            const cover = categoryById[t.to].cover
-            return (
-              <Reveal as="li" key={t.label} delay={(i % 4) * 0.05} className={`tile ${cover ? '' : 'tile--type'}`}>
-                <Link to={`/menu#${t.to}`}>
-                  {cover && <img src={cover} alt="" loading="lazy" width="300" height="300" />}
-                  <span className="tile__label">{t.label}</span>
-                  {!cover && <Star className="tile__star" />}
-                </Link>
-              </Reveal>
-            )
-          })}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-const showcase = [
-  { label: 'Photo cakes', img: '/assets/gallery/photo-1.webp', tilt: -3 },
-  { label: 'Barbie cakes', img: '/assets/gallery/barbie-1.webp', tilt: 2 },
-  { label: 'Cartoon cakes', img: '/assets/gallery/cartoon-1.webp', tilt: -1.5 },
-  { label: 'Unicorn cakes', img: '/assets/gallery/unicorn-1.webp', tilt: 3 },
-  { label: 'Tiered cakes', img: '/assets/gallery/tiered-1.webp', tilt: -2.5 },
-  { label: 'Pinata cakes', img: '/assets/gallery/pinata-1.webp', tilt: 1.5 },
-  { label: 'Fondant cakes', img: '/assets/products/fondant-toys.webp', tilt: -2 },
-  { label: 'Bento cakes', img: '/assets/products/bento-cake.webp', tilt: 2.5 },
-]
-
-function CustomShowcase() {
-  return (
-    <section className="section board" aria-labelledby="custom-title">
-      <div className="wrap">
-        <Reveal className="section__head section__head--split">
-          <div>
-            <p className="eyebrow">Custom cakes</p>
-            <h2 id="custom-title" className="h2">Birthdays, anniversaries, the little ones' big day</h2>
-          </div>
-          <p className="section__aside">
-            Choose a design from our menu card or send us your own picture. We reply on WhatsApp with the price for your cake.
-          </p>
-        </Reveal>
-        <ul className="pins">
-          {showcase.map((s, i) => (
-            <Reveal as="li" key={s.label} delay={(i % 4) * 0.06} className="pin" style={{ '--tilt': `${s.tilt}deg` }}>
-              <Link to={`/custom-cakes?type=${encodeURIComponent(s.label.replace(/s$/, ''))}#enquiry`}>
-                <span className="pin__tape" aria-hidden="true" />
-                <img src={s.img} alt={s.label} loading="lazy" width="280" height="280" />
-                <span className="hand pin__cap">{s.label}</span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-        <div className="board__cta">
-          <Link to="/custom-cakes" className="btn btn--accent">Plan a custom cake</Link>
-          <Link to="/menu#custom-cakes" className="text-link">See design charges <ArrowRight size={16} /></Link>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Locations() {
-  return (
-    <section className="section locations" id="locations" aria-labelledby="loc-title">
-      <div className="wrap">
-        <Reveal className="section__head">
-          <p className="eyebrow">Our locations</p>
-          <h2 id="loc-title" className="h2">Three counters in Theni district</h2>
-        </Reveal>
-        <div className="branches">
-          {branches.map((b, i) => (
-            <Reveal key={b.id} delay={i * 0.08} as="article" className="branch">
-              <p className="branch__no">0{i + 1}</p>
-              <h3 className="branch__name">{b.name}</h3>
-              <address className="branch__addr">
-                {b.lines.map((l) => <span key={l}>{l}</span>)}
-              </address>
-              <p className="branch__phones">
-                {b.phones.map((p) => (
-                  <a key={p} href={tel(p)}><Phone size={15} /> {p}</a>
-                ))}
-              </p>
-              <div className="branch__actions">
-                <a className="btn btn--outline btn--sm" href={b.mapsUrl} target="_blank" rel="noopener noreferrer">
-                  <MapPin size={16} /> Directions
-                </a>
-                <a className="btn btn--ghost btn--sm" href={waLink(b.whatsapp, branchHello(b))} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon size={16} /> WhatsApp
-                </a>
+        <div className="grid grid--top">
+        <div className="visit visit--cols span-6">
+          <div className="visit__cols">
+            {branches.map((b) => (
+              <div key={b.id} className="visit__col stack-4">
+                <p className="t-label">{b.name}</p>
+                <address className="visit__address">{b.lines.slice(0, 2).join(' ').replace(/,$/, '')}</address>
+                <p className="visit__phones">
+                  {b.phones.map((p) => <a key={p} className="link" href={tel(p)}>{p}</a>)}
+                </p>
+                <p><a className="link" href={waLink(b.whatsapp, branchHello(b))} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></p>
               </div>
-            </Reveal>
+            ))}
+          </div>
+        </div>
+        <figure className="pl-photo pl-photo--end span-6 start-7" style={{ '--pl-r': 0.75 }}>
+          <Link to="/menu#pastries"><img loading="lazy" src="/assets/products/dessert-pastry-slice.webp" alt="A layered chocolate mousse pastry slice topped with a halved strawberry" width="948" height="560" /></Link>
+        </figure>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const cakeRows = ['chocolate-cakes', 'fresh-cream-cakes', 'nuts-cakes', 'special-flavour-cakes']
+const rowName = { 'chocolate-cakes': 'Chocolate cakes', 'fresh-cream-cakes': 'Fresh cream cakes', 'nuts-cakes': 'Nut cakes', 'special-flavour-cakes': 'Red velvet and special flavours' }
+
+function Cakes({ onOpen }) {
+  useCatalog()
+  const items = signatureIds.map((id) => byId[id]).filter((i) => shown(i) && i.image).slice(0, 3)
+  return (
+    <section className="section" id="cakes" style={{ '--hm': 2 }} aria-labelledby="cakes-h">
+      <div className="wrap">
+        <div className="section-head section-head--split">
+          <div>
+            <h2 id="cakes-h">Signature cakes from {rupees(fromOf('signature-cakes'))}</h2>
+            <p>Half a kilo or one, priced as on the menu card in the shop.</p>
+          </div>
+          <Link className="link" to="/menu#signature-cakes">See every cake<Arrow /></Link>
+        </div>
+        <div className="grid">
+          {items.map((item) => (
+            <a key={item.id} className="tile span-4" href={`/menu#${item.category}`}
+              onClick={(e) => { e.preventDefault(); onOpen(item) }}>
+              <div className="tile__media"><img loading="lazy" src={item.image} alt={item.name} width="384" height="288" /></div>
+              <div className="tile__head"><h3>{item.name}</h3><span className="tile__price">{rupees(startingPrice(item))}</span></div>
+            </a>
           ))}
         </div>
+        <ul className="rows rows--two">
+          {cakeRows.map((id) => (
+            <li key={id}>
+              <Link className="rows__name" to={`/menu#${id}`}>{rowName[id]}</Link>
+              <span className="rows__value">from {rupees(fromOf(id))}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* word-highlight: the one dealt moment. moments.js mounts it; on a later visit to this page it is
+   mounted again here (mount() is idempotent per element). */
+function Statement() {
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    import(/* @vite-ignore */ '/kit/moments/moments.js').then((m) => m.mount(el)).catch(() => el?.classList.add('mo-safe'))
+    return () => el?.__moment?.destroy?.()
+  }, [])
+  return (
+    <section ref={ref} className="section statement" id="promise" data-moment="word-highlight" aria-label="What we bake for">
+      <div className="wrap">
+        <p className="t-label">Since {business.established}</p>
+        <p className="mo-wh__text">
+          Good cakes, brownies and desserts at prices <strong>everyone</strong> can afford, made the same way at every Brownie Bakers counter, for the birthdays and anniversaries you remember.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+const wall = [
+  { type: 'Photo cake', img: '/assets/gallery/photo-1.webp', alt: 'A heart-shaped photo cake ringed with red cream roses' },
+  { type: 'Barbie cake', img: '/assets/gallery/barbie-1.webp', alt: 'A doll cake with a yellow petal-layered gown' },
+  { type: 'Cartoon cake', img: '/assets/gallery/cartoon-1.webp', alt: 'A yellow lion-face cake with a chocolate cream mane' },
+  { type: 'Unicorn cake', img: '/assets/gallery/unicorn-2.webp', alt: 'A white unicorn cake with a gold horn and a pink and blue cream mane' },
+  { type: 'Tiered cake', img: '/assets/gallery/tiered-1.webp', alt: 'A two-tier pink first-birthday cake with a tiger, an elephant and bunting' },
+  { type: 'Pinata cake', img: '/assets/gallery/pinata-1.webp', alt: 'A red heart pinata cake lettered Happy Birthday' },
+]
+const charges = ['photo-cake', 'barbie-cake', 'car-cake', 'pinata-cake']
+
+function Custom() {
+  return (
+    <section className="section" id="custom" style={{ '--hm': 2 }} aria-labelledby="custom-h">
+      <div className="wrap">
+        <div className="section-head section-head--split">
+          <div>
+            <h2 id="custom-h">Custom cakes from your own photo</h2>
+            <p>Send us a picture or pick a design. The design charge is added to the cake price, and we reply on WhatsApp.</p>
+          </div>
+          <Link className="link" to="/custom-cakes">Plan a custom cake<Arrow /></Link>
+        </div>
+        <div className="grid">
+          {wall.filter((w) => ['Photo cake', 'Unicorn cake', 'Tiered cake'].includes(w.type)).map((w) => (
+            <Link key={w.type} className="tile span-4" style={{ '--tile-ratio': '1 / 1' }} to={`/custom-cakes?type=${encodeURIComponent(w.type)}#enquiry`}>
+              <div className="tile__media"><img loading="lazy" src={w.img} alt={w.alt} width="384" height="384" /></div>
+              <div className="tile__head"><h3>{w.type}</h3></div>
+            </Link>
+          ))}
+        </div>
+        <ul className="rows rows--two">
+          {charges.map((id) => (
+            <li key={id}>
+              <Link className="rows__name" to={`/custom-cakes?type=${encodeURIComponent(byId[id].name)}#enquiry`}>{byId[id].name}</Link>
+              <span className="rows__value">+{rupees(startingPrice(byId[id]))}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

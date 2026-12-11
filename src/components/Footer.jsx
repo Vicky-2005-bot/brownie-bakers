@@ -1,54 +1,47 @@
 import { Link } from 'react-router-dom'
 import { branches, business, tel } from '../data/locations'
-import { InstagramIcon } from './icons'
+import { ORDER } from '../lib/primary'
+import Arrow from './Arrow'
 
+/* footer.closing footer--visit (taste kit): the close in type, then the three shops set large, the
+   nav row and the legal row. No opening hours: the menu card prints none. */
 export default function Footer() {
   return (
-    <footer className="footer" id="contact">
-      <div className="wrap footer__grid">
-        <div className="footer__brand">
-          <img src="/brand/logo-192.webp" width="88" height="88" alt="Brownie Baker's logo" loading="lazy" />
-          <p className="footer__line">Bringing affordable delights to Tamil Nadu since {business.established}.</p>
-          <a className="footer__ig" href={business.instagram} target="_blank" rel="noopener noreferrer">
-            <InstagramIcon size={18} /> {business.instagramHandle}
-          </a>
+    <footer className="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+      <div className="wrap">
+        <div className="closing__cta close--word">
+          <div className="section-head">
+            <h2 id="close-h">{ORDER.label}</h2>
+            <p className="t-lead">Pick a cake on the menu and send the order to your nearest shop on WhatsApp.</p>
+          </div>
+          <div className="btn-row"><Link className="btn btn--primary" to={ORDER.to}>{ORDER.label}<Arrow /></Link></div>
+          <p className="close__word" aria-hidden="true">Brownie Bakers</p>
         </div>
-
-        <nav className="footer__col" aria-label="Footer">
-          <h2 className="footer__title">Visit</h2>
-          <Link to="/">Home</Link>
-          <Link to="/#story">Our Story</Link>
-          <Link to="/menu">Explore Menu</Link>
-          <Link to="/menu?view=card">Menu card</Link>
-          <Link to="/custom-cakes">Custom Cakes</Link>
-          <Link to="/order">Your order</Link>
-          <Link to="/pay">Pay online</Link>
-        </nav>
-
-        <div className="footer__col">
-          <h2 className="footer__title">Call a branch</h2>
-          {branches.map((b) => (
-            <p key={b.id} className="footer__branch">
-              <span>{b.name}</span>
-              {b.phones.map((p) => (
-                <a key={p} href={tel(p)}>{p}</a>
-              ))}
-            </p>
-          ))}
+        <div className="closing__links">
+          <div className="grid">
+            {branches.map((b) => (
+              <div key={b.id} className="span-4 stack-4">
+                <address className="footer__address">{b.name}</address>
+                <p className="t-small muted">{b.lines.slice(0, 2).join(' ').replace(/,$/, '')}</p>
+                <p className="footer__phones">
+                  {b.phones.map((p) => <a key={p} className="link" href={tel(p)}>{p}</a>)}
+                </p>
+              </div>
+            ))}
+          </div>
+          <nav className="footer__nav" aria-label="Footer">
+            <Link to="/menu">Menu</Link>
+            <Link to="/custom-cakes">Custom cakes</Link>
+            <Link to="/order">Your order</Link>
+            <Link to="/pay">Pay online</Link>
+            <a href={business.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+          </nav>
+          <div className="footer__legal">
+            <span>&copy; {new Date().getFullYear()} Brownie Bakers, Theni district</span>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms and refunds</Link>
+          </div>
         </div>
-
-        <div className="footer__col">
-          <h2 className="footer__title">Franchise</h2>
-          <p>For franchise enquiries call <a href={tel(business.franchisePhone)}>{business.franchisePhone}</a></p>
-          <h2 className="footer__title footer__title--gap">Business</h2>
-          <p>GSTIN {business.gstin}</p>
-          <p>{business.region}</p>
-        </div>
-      </div>
-      <div className="wrap footer__base">
-        <p>© {new Date().getFullYear()} Brownie Bakers. Estd {business.established}.</p>
-        <Link to="/privacy">Privacy</Link>
-        <Link to="/terms">Terms &amp; refunds</Link>
       </div>
     </footer>
   )

@@ -35,11 +35,11 @@ export default function Order() {
           Your order reference is <strong>{sent.ref}</strong>.
         </p>
         <div className="stack-actions">
-          <a className="btn btn--accent" href={sent.link} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> Open WhatsApp again</a>
+          <a className="btn btn--primary" href={sent.link} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> Open WhatsApp again</a>
           {payment.enabled && (
-            <Link to={`/pay?branch=${sent.branch.id}&ref=${sent.ref}`} className="btn btn--outline">Pay online by UPI</Link>
+            <Link to={`/pay?branch=${sent.branch.id}&ref=${sent.ref}`} className="btn btn--secondary">Pay online by UPI</Link>
           )}
-          <button type="button" className="btn btn--outline" onClick={() => { cart.clear(); setSent(null) }}>Start a new order</button>
+          <button type="button" className="btn btn--secondary" onClick={() => { cart.clear(); setSent(null) }}>Start a new order</button>
         </div>
       </div>
     )
@@ -53,12 +53,12 @@ export default function Order() {
         <p className="lead">Add cakes, desserts or snacks from the menu, then send the order to your nearest branch on WhatsApp. Or message a branch directly:</p>
         <div className="quick-branches">
           {branches.map((b) => (
-            <a key={b.id} className="btn btn--outline" href={waLink(b.whatsapp, branchHello(b))} target="_blank" rel="noopener noreferrer">
+            <a key={b.id} className="btn btn--secondary" href={waLink(b.whatsapp, branchHello(b))} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={18} /> {b.name}
             </a>
           ))}
         </div>
-        <Link to="/menu" className="btn btn--accent">Browse the menu</Link>
+        <Link to="/menu" className="btn btn--primary">Browse the menu</Link>
       </div>
     )
   }
@@ -145,7 +145,7 @@ export default function Order() {
           <Field id="o-notes" label="Notes for the bakery (optional)">
             <textarea id="o-notes" rows="3" value={f.notes} onChange={set('notes')} placeholder="Message on the cake, eggless request, delivery address…" />
           </Field>
-          <button type="submit" className="btn btn--accent btn--block"><WhatsAppIcon size={18} /> Send order on WhatsApp</button>
+          <button type="submit" className="btn btn--primary btn--block"><WhatsAppIcon size={18} /> Send order on WhatsApp</button>
           <p className="form__fine">This opens WhatsApp with your order typed out. Nothing is sent until you press send there.</p>
         </form>
       </div>

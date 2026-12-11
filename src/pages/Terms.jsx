@@ -47,6 +47,9 @@ export default function Terms() {
 
       <h2 className="h3">Questions</h2>
       <p>Call any branch, or the franchise number {business.franchisePhone}. See also our <Link to="/privacy" className="text-link">privacy policy</Link>.</p>
+
+      <h2 className="h3">The seller</h2>
+      <p>{business.name}, {business.region}. GSTIN {business.gstin}. For franchise enquiries call {business.franchisePhone}.</p>
     </div>
   )
 }

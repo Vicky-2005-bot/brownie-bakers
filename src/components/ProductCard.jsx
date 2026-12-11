@@ -20,7 +20,7 @@ export default function ProductCard({ item, onOpen, feature = false }) {
     <article className={`pcard ${feature ? 'pcard--feature' : ''}`}>
       <button type="button" className="pcard__photo" onClick={() => onOpen(item)} aria-label={`View ${item.name}`}>
         {item.image ? (
-          <img src={item.image} alt={item.name} loading="lazy" width="400" height="400" />
+          <img loading="lazy" src={item.image} alt={item.name} width="400" height="400" />
         ) : (
           <span className="pcard__nophoto">Photo coming soon</span>
         )}
@@ -47,11 +47,11 @@ export default function ProductCard({ item, onOpen, feature = false }) {
           {!item.available && !item.enquiry ? (
             <span className="soldout">Sold out today</span>
           ) : canAddToCart(item) ? (
-            <button type="button" className="btn btn--accent btn--sm" onClick={() => add(item.id, size)}>
+            <button type="button" className="btn btn--primary btn--sm" onClick={() => add(item.id, size)}>
               Add{current ? ` · ${rupees(current)}` : ''}
             </button>
           ) : (
-            <Link to={`/custom-cakes?type=${encodeURIComponent(item.name)}#enquiry`} className="btn btn--outline btn--sm">
+            <Link to={`/custom-cakes?type=${encodeURIComponent(item.name)}#enquiry`} className="btn btn--secondary btn--sm">
               Enquire
             </Link>
           )}
