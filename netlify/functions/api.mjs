@@ -1,6 +1,7 @@
 // Brownie Bakers API (Netlify Function). Public: catalog, QR image, order/enquiry log.
 // Admin (signed-in only): orders, menu prices and availability, settings, QR upload, password.
 import { z } from 'zod'
+import { createHmac, timingSafeEqual } from 'node:crypto'
 import { menu as baseMenu } from '../../src/data/menu.js'
 import { branches as baseBranches } from '../../src/data/locations.js'
 import { payment as basePayment } from '../../src/data/payment.js'
@@ -83,6 +84,18 @@ const settingsSchema = z.object({
 const loginSchema = z.object({ email: z.string().trim().max(200), password: z.string().max(200) })
 const passwordSchema = z.object({ current: z.string().max(200), next: z.string().min(MIN_PASSWORD, `New password must be at least ${MIN_PASSWORD} characters`).max(200) })
 
+const payOrderSchema = z.object({
+  amount: z.number().min(1).max(100000),
+  branch: z.enum(branchIds),
+  ref: ref.optional().or(z.literal('')),
+})
+const payVerifySchema = z.object({
+  razorpay_order_id: z.string().regex(/^order_[A-Za-z0-9]{6,40}$/),
+  razorpay_payment_id: z.string().regex(/^pay_[A-Za-z0-9]{6,40}$/),
+  razorpay_signature: z.string().regex(/^[a-f0-9]{64}$/),
+})
+const rzpKeys = () => ({ id: process.env.RAZORPAY_KEY_ID || '', secret: process.env.RAZORPAY_KEY_SECRET || '' })
+
 const parse = (schema, data) => {
   const r = schema.safeParse(data)
   if (!r.success) throw new HttpError(400, r.error.issues[0]?.message || 'Invalid data')
@@ -138,6 +151,53 @@ export default async function handler(req, context) {
       const key = `orders/${now.getTime()}-${record.ref}`
       await setJSON(key, { ...record, key, createdAt: now.toISOString(), status: 'new', paid: false })
       return json(201, { ok: true, ref: record.ref })
+    }
+
+    // ---------- Razorpay (pay the amount the branch confirmed) ----------
+    if (method === 'GET' && path === '/pay/config') {
+      const { id, secret } = rzpKeys()
+      return json(200, { enabled: !!(id && secret), keyId: id && secret ? id : null, testMode: !!id && id.startsWith('rzp_test_') })
+    }
+
+    if (method === 'POST' && path === '/pay/order') {
+      const { id, secret } = rzpKeys()
+      if (!id || !secret) return fail(503, 'Card and UPI checkout is not set up yet. Please pay by UPI below.')
+      if (await limited('payorder', ipOf(context, req), 20, 3600_000)) return fail(429, 'Too many payment attempts. Please try again later.')
+      const p = parse(payOrderSchema, await readJSON(req, 2000))
+      const amount = Math.round(p.amount * 100)
+      const r = await fetch('https://api.razorpay.com/v1/orders', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Basic ' + Buffer.from(id + ':' + secret).toString('base64') },
+        body: JSON.stringify({ amount, currency: 'INR', receipt: (p.ref || 'BB-' + Date.now().toString(36)).slice(0, 40), notes: { branch: p.branch, ref: p.ref || '' } }),
+      })
+      const o = await r.json().catch(() => null)
+      if (!r.ok || !o?.id) {
+        console.error('razorpay order failed', r.status, o?.error?.description)
+        return fail(502, 'Could not start the payment. Please try again or pay by UPI below.')
+      }
+      await setJSON('payorders/' + o.id, { amount, branch: p.branch, ref: p.ref || '', createdAt: new Date().toISOString() })
+      return json(201, { orderId: o.id, amount, currency: 'INR', keyId: id })
+    }
+
+    if (method === 'POST' && path === '/pay/verify') {
+      const { secret } = rzpKeys()
+      if (!secret) return fail(503, 'Not set up')
+      const v = parse(payVerifySchema, await readJSON(req, 2000))
+      const expected = createHmac('sha256', secret).update(v.razorpay_order_id + '|' + v.razorpay_payment_id).digest('hex')
+      const a = Buffer.from(expected), b = Buffer.from(v.razorpay_signature)
+      if (a.length !== b.length || !timingSafeEqual(a, b)) return fail(400, 'Payment could not be verified')
+      const po = await getJSON('payorders/' + v.razorpay_order_id)
+      if (!po) return fail(400, 'Unknown payment')
+      const now = new Date()
+      await setJSON(`payments/${now.getTime()}-${v.razorpay_payment_id}`, { ...po, orderId: v.razorpay_order_id, paymentId: v.razorpay_payment_id, paidAt: now.toISOString() })
+      if (po.ref) {
+        const key = (await listKeys('orders/')).find((k) => k.endsWith('-' + po.ref))
+        if (key) {
+          const order = await getJSON(key)
+          if (order) await setJSON(key, { ...order, paid: true, paymentId: v.razorpay_payment_id, paidAmount: po.amount / 100 })
+        }
+      }
+      return json(200, { ok: true, paymentId: v.razorpay_payment_id, amount: po.amount / 100 })
     }
 
     // ---------- admin ----------

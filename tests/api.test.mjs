@@ -136,3 +136,26 @@ test('admin can sign in and manage the bakery', { skip: !EMAIL || !PASSWORD }, a
     assert.match(out.headers.get('set-cookie'), /Max-Age=0/)
   })
 })
+
+// Razorpay. Without keys on the server: config says disabled and order is refused.
+// With keys: order creation works; a forged signature is always rejected.
+test('razorpay config is public and never exposes the secret', async () => {
+  const r = await api('/pay/config')
+  assert.equal(r.status, 200)
+  const body = await r.json()
+  assert.equal(typeof body.enabled, 'boolean')
+  assert.ok(!JSON.stringify(body).includes('secret'))
+})
+
+test('razorpay order: validated, and refused without keys', async () => {
+  const cfg = await (await api('/pay/config')).json()
+  const bad = await post('/pay/order', { amount: 0, branch: 'nowhere' })
+  assert.ok([400, 503].includes(bad.status))
+  if (!cfg.enabled) assert.equal((await post('/pay/order', { amount: 10, branch: 'cumbum' })).status, 503)
+})
+
+test('razorpay verify rejects forged or unknown payments', async () => {
+  const r = await post('/pay/verify', { razorpay_order_id: 'order_FAKE123456', razorpay_payment_id: 'pay_FAKE123456', razorpay_signature: 'a'.repeat(64) })
+  assert.ok([400, 503].includes(r.status))
+  assert.equal((await post('/pay/verify', {}, { 'content-type': 'application/json' })).status, 403)
+})

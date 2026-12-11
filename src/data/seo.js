@@ -24,8 +24,8 @@ export const pages = {
   },
   pay: {
     path: '/pay',
-    title: 'Pay Online by UPI | Brownie Bakers',
-    description: 'Pay for your Brownie Bakers order by UPI: GPay, PhonePe, Paytm or BHIM. Scan the QR or pay the amount your branch confirmed.',
+    title: 'Pay Online: UPI, Cards & Net Banking | Brownie Bakers',
+    description: 'Pay for your Brownie Bakers order online: UPI, cards, net banking or wallets, or scan the shop UPI QR. Pay the amount your branch confirmed.',
   },
   order: {
     path: '/order',

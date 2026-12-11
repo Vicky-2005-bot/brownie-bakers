@@ -36,7 +36,8 @@ export default function Privacy() {
       <h2 className="h3">Paying by UPI</h2>
       <p>
         The Pay Online page opens your own UPI app (GPay, PhonePe, Paytm or BHIM) or shows a QR code. The payment happens inside your UPI app and bank;
-        this website never sees your UPI PIN, bank or card details.
+        this website never sees your UPI PIN, bank or card details. Card, net banking, wallet and UPI payments made with the Pay online button are handled by Razorpay
+        (Razorpay Software Private Limited) under its own privacy policy; we receive the payment ID and amount, not your card or bank details.
       </p>
 
       <h2 className="h3">Your order list in the browser</h2>

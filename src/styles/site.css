@@ -410,3 +410,7 @@ button.row__name:hover > span:not(.diet) { text-decoration: underline; text-unde
 .menu-hero__art img:nth-child(3) { left: 30%; bottom: 0; width: 46%; z-index: 3; animation-delay: -4.6s; }
 @keyframes floaty { 50% { transform: translateY(-12px); } }
 @media (max-width: 960px) { .menu-hero__art { display: none; } }
+
+.pay__done { display: grid; justify-items: start; gap: 8px; padding: 20px; border-radius: var(--r-md, 16px); background: var(--oat); }
+.pay__done svg { color: var(--tomato); }
+.pay__done code { font-weight: 700; overflow-wrap: anywhere; }
