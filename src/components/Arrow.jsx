@@ -1,9 +1,8 @@
-/** The kit's button arrow (motion.css draws its stem on hover). */
+/** Small arrow for buttons and links; it slides right on hover (base.css). */
 export default function Arrow() {
   return (
-    <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-      <path className="m-arrow__stem" d="M1 6h8" />
-      <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+    <svg className="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

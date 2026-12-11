@@ -1,6 +1,4 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { CartProvider } from './lib/cart'
@@ -10,7 +8,8 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import CartDrawer from './components/CartDrawer'
 import Home from './pages/Home'
-import { ORDER } from './lib/primary'
+import useSmoothScroll from './lib/useSmoothScroll'
+import useReveal from './lib/useReveal'
 
 
 // Home loads with the site; every other page loads its own code when visited.
@@ -31,6 +30,8 @@ const Admin = lazy(() => import('./admin/Admin'))
 export default function App() {
   const { pathname, hash } = useLocation()
   useModalFocus()
+  useSmoothScroll()
+  useReveal()
   const { notice } = useCatalog() // re-renders the site when the admin's live changes arrive
 
   useEffect(() => {
@@ -41,12 +42,12 @@ export default function App() {
         const el = document.getElementById(hash.slice(1))
         if (el || ++tries > 40) {
           clearInterval(t)
-          el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          if (el) window.__lenis ? window.__lenis.scrollTo(el, { offset: -90 }) : el.scrollIntoView({ behavior: 'smooth', block: 'start' })
         }
       }, 50)
       return () => clearInterval(t)
     }
-    window.scrollTo(0, 0)
+    window.__lenis ? window.__lenis.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0)
   }, [pathname, hash])
 
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
@@ -79,13 +80,6 @@ export default function App() {
         </main>
         <Footer />
         <CartDrawer />
-        {createPortal(
-          <nav className="actionbar" aria-label="Quick actions">
-            <Link className="btn btn--secondary" to="/#visit">Find a shop</Link>
-            <Link className="btn btn--primary" to={ORDER.to}>{ORDER.label}</Link>
-          </nav>,
-          document.body
-        )}
       </CartProvider>
     </MotionConfig>
   )

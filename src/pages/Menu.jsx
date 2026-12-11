@@ -50,6 +50,11 @@ export default function Menu() {
     <div className="menu-page">
       <header className="menu-hero">
         <div className="wrap">
+          <div className="menu-hero__art" aria-hidden="true">
+            <img src="/assets/products/bar45-dark-couverture-belgium-chocolate-cake.webp" alt="" width="320" height="320" />
+            <img src="/assets/products/red-velvet-cake.webp" alt="" width="320" height="320" />
+            <img src="/assets/menu/burger.webp" alt="" width="320" height="320" />
+          </div>
           <p className="eyebrow">The menu</p>
           <h1 className="h1">Everything on our counter, with prices</h1>
           <p className="menu-hero__lead">

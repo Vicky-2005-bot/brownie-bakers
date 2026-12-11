@@ -84,6 +84,11 @@ export default function CustomCakes() {
     <div className="custom-page">
       <header className="menu-hero">
         <div className="wrap">
+          <div className="menu-hero__art" aria-hidden="true">
+            <img src="/assets/gallery/unicorn-2.webp" alt="" width="320" height="320" />
+            <img src="/assets/gallery/photo-1.webp" alt="" width="320" height="320" />
+            <img src="/assets/gallery/tiered-1.webp" alt="" width="320" height="320" />
+          </div>
           <p className="eyebrow">Custom cakes</p>
           <h1 className="h1">A cake made for one day</h1>
           <p className="menu-hero__lead">

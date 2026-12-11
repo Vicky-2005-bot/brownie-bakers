@@ -1,60 +1,4 @@
-/* Brownie Bakers storefront, on the taste kit (public/kit, linked in index.html).
-   The kit owns the base: tokens, type, grid, buttons, nav, footer, sections and motion. The brand
-   colours are its --p-* tokens in index.html (cream #FFF8F0, roast #2B1A12, tomato #C0391B for
-   buttons and key links, oat #F4E9DA for paper bands). This file only styles what the kit has no
-   part for: the menu page, product cards and sheet, the cart, forms, payment and /admin.
-   The old names below are aliases of the kit tokens, so those parts follow the same palette. */
-
-:root {
-  --cream: var(--p-bg);
-  --oat: var(--p-surface);
-  --roast: var(--p-ink);
-  --cocoa: var(--p-inv-bg);
-  --tomato: var(--p-accent);
-  --tomato-dk: #a02e14;
-  --mustard: #f2c14e;
-  --tan: #e3b37c;
-  --ink-soft: var(--p-muted);
-  --f-display: var(--font-display);
-  --f-body: var(--font-text);
-  --f-hand: var(--font-text);
-  --header-h: var(--nav, 72px);
-  --radius: 2px;
-}
-
-html { scroll-padding-top: calc(var(--header-h) + 12px); }
-.sr-only { position: absolute !important; left: 0; top: 0; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-
-/* home: the address type moment and the two-column price rows */
-
-
-
-.visit__phones a, .footer__phones a { display: inline-flex; align-items: center; min-height: 44px; }
-.visit__phones, .footer__phones { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
-.rows--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--s-7); }
-.rows--two > li:first-child { padding-top: var(--s-4); }
-@media (max-width: 639px) { .rows--two { grid-template-columns: minmax(0, 1fr); } }
-.rows--two .rows__name { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
-.nav__cart { background: none; border: 0; cursor: pointer; }
-.nav__count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 600; }
-a[href^='tel:'] { white-space: nowrap; }
-
-/* shared bits the inner pages still use */
-.h1 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h2); line-height: 1.15; letter-spacing: var(--display-tracking); margin: 0 0 0.45em; }
-.h2 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: var(--display-tracking); }
-.h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.25rem; line-height: 1.3; }
-.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.7rem; }
-.lead { font-size: var(--t-lead); color: var(--muted); max-width: 60ch; }
-.hand { font: 400 1rem/1.5 var(--font-text); color: var(--muted); }
-.text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--action); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.text-link:hover { text-decoration-thickness: 2px; }
-.link-btn { background: none; border: 0; padding: 4px 0; font-size: 0.9rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.link-btn:hover { color: var(--ink); }
-.btn--block { width: 100%; }
-.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
-.icon-btn:hover { background: var(--surface); color: var(--ink); }
-.stack-actions, .quick-branches { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0; }
-.section__head { margin-bottom: var(--s-7); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 720px; }
+/* Inner pages, product cards, sheet, cart, forms, payment and /admin. Tokens and shared parts live in base.css. */
 
 /* ---------- product cards ---------- */
 .pcard { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; transition: box-shadow 0.25s, transform 0.25s var(--ease); }
@@ -414,3 +358,55 @@ button.row__name:hover > span:not(.diet) { text-decoration: underline; text-unde
   main > section:is(#cakes, #custom) .grid > .tile:nth-child(3) { display: none; }
   main > section#cakes .grid > .tile { --tile-ratio: 1 / 1; }
 }
+
+/* ---------- modern skin (overrides the parts above) ---------- */
+.pcard { background: var(--oat); border: 0; border-radius: var(--r-md); transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.pcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.pcard__photo { background: transparent; aspect-ratio: 5 / 4; margin: 10px 10px 0; border-radius: calc(var(--r-md) - 8px); background: #fff; }
+.pcard__photo img { mix-blend-mode: multiply; transition: transform 0.8s var(--ease); }
+.pcard:hover .pcard__photo img { transform: scale(1.06); }
+.pcard__badge { left: 12px; top: 12px; padding: 5px 11px; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.pcard__body { padding: 16px 18px 18px; gap: 14px; }
+.pcard__name { font-size: 1.22rem; font-weight: 500; letter-spacing: -0.015em; }
+.pcard__price { font-size: 1.1rem; font-weight: 800; }
+.size { border-radius: 14px; background: var(--cream); border-color: transparent; }
+.size.is-on { background: var(--roast); color: var(--cream); border-color: var(--roast); box-shadow: none; }
+.size.is-on .size__label { color: rgba(255, 248, 240, 0.7); }
+.pcard__nophoto, .sheet__src, .chips__glabel, .msec__src, .mlist__cover figcaption, .mlist__hint, .mcard__cap span { font-size: 0.86rem; font-weight: 700; letter-spacing: 0.02em; }
+.sheet { border-radius: var(--r-lg); box-shadow: var(--shadow-lg); }
+.sheet__photo { background: #fff; }
+.sheet__photo img { object-fit: contain; mix-blend-mode: multiply; padding: 18px; }
+.sheet__title { font-weight: 500; font-size: 2rem; letter-spacing: -0.02em; }
+.drawer { border-radius: var(--r-lg) 0 0 var(--r-lg); }
+.drawer__head h2 { font-weight: 500; }
+.line img, .line__ph { border-radius: 14px; }
+.form { border: 0; border-radius: var(--r-md); box-shadow: var(--shadow); }
+.field input:not([type='radio']):not([type='file']), .field select, .field textarea { border-radius: 14px; }
+.pay { border: 0; border-radius: var(--r-md); box-shadow: var(--shadow); }
+
+/* inner page headers: a warm oat band with the page title */
+.page, .menu-hero { position: relative; }
+.menu-hero { padding-block: calc(var(--header-h) + clamp(40px, 6vw, 80px)) clamp(32px, 4vw, 48px); background: radial-gradient(120% 90% at 85% 0%, var(--oat) 0%, var(--cream) 60%); }
+.menu-hero .h1 { max-width: 16ch; }
+.page { padding-block: calc(var(--header-h) + clamp(40px, 6vw, 80px)) clamp(64px, 9vw, 112px); }
+.menu-tools { top: var(--header-h); background: rgba(255, 248, 240, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.search, .diet-filter, .view-tabs { border-radius: var(--r-btn); }
+.chip { background: var(--oat); padding: 8px 14px; font-weight: 600; transition: background-color 0.2s, color 0.2s; }
+.chip:hover { background: var(--roast); color: var(--cream); }
+.msec__head { border-bottom: 0; padding-bottom: 0; }
+.msec__title { font-weight: 500; font-size: clamp(1.9rem, 3.4vw, 2.7rem); letter-spacing: -0.025em; }
+.msec__grid { gap: 22px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.mlist__cover img { border-radius: var(--r-md); }
+.album__photos img { border-radius: var(--r-sm); transition: transform 0.5s var(--ease); }
+.album__photos img:hover { transform: scale(1.03); }
+.enquiry { border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.mcard__page { border-radius: 10px; overflow: hidden; }
+.notice-bar { position: relative; z-index: 61; }
+.menu-hero .wrap { position: relative; }
+.menu-hero__art { position: absolute; right: var(--gutter); top: 50%; translate: 0 -50%; width: min(40%, 480px); aspect-ratio: 1.1; pointer-events: none; }
+.menu-hero__art img { position: absolute; width: 52%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 8px solid var(--cream); box-shadow: var(--shadow-lg); animation: floaty 7s ease-in-out infinite; }
+.menu-hero__art img:nth-child(1) { left: 0; top: 4%; z-index: 2; }
+.menu-hero__art img:nth-child(2) { right: 0; top: 0; width: 44%; animation-delay: -2.4s; }
+.menu-hero__art img:nth-child(3) { left: 30%; bottom: 0; width: 46%; z-index: 3; animation-delay: -4.6s; }
+@keyframes floaty { 50% { transform: translateY(-12px); } }
+@media (max-width: 960px) { .menu-hero__art { display: none; } }
