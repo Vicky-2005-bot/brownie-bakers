@@ -51,20 +51,18 @@ const DWELL = 4800
 function Hero({ onOpen }) {
   useCatalog()
   const [i, setI] = useState(0)
-  const [paused, setPaused] = useState(false)
   const items = slides.map((s) => ({ ...s, item: byId[s.id] })).filter((s) => s.item)
   const s = items[i % items.length]
   const size = s.item.pricing.type === 'sizes' ? s.item.pricing.sizes[0] : null
 
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const t = setTimeout(() => setI((n) => (n + 1) % items.length), DWELL)
     return () => clearTimeout(t)
-  }, [i, paused, items.length])
+  }, [i, items.length])
 
   const words = ['Fresh', 'cakes', '&']
   return (
-    <section className="hero" aria-labelledby="hero-h" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+    <section className="hero" aria-labelledby="hero-h">
       <div className="hero__glow" aria-hidden="true" />
       <div className="wrap hero__grid">
         <div className="hero__copy">
@@ -129,7 +127,7 @@ function Hero({ onOpen }) {
             {items.map((t, n) => (
               <button key={t.id} type="button" role="tab" aria-selected={n === i} aria-label={t.item.name} className={`hero__thumb ${n === i ? 'is-on' : ''}`} onClick={() => setI(n)}>
                 <img className="cutout" src={t.item.image} alt="" width="64" height="48" />
-                {n === i && !paused && <span className="hero__bar" style={{ animationDuration: `${DWELL}ms` }} />}
+                {n === i && <span key={i}  className="hero__bar" style={{ animationDuration: `${DWELL}ms` }} />}
               </button>
             ))}
           </div>
