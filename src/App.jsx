@@ -42,7 +42,12 @@ export default function App() {
         const el = document.getElementById(hash.slice(1))
         if (el || ++tries > 40) {
           clearInterval(t)
-          if (el) window.__lenis ? window.__lenis.scrollTo(el, { offset: -90 }) : el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          if (el) {
+            const lenis = window.__lenis
+            // Lenis applies scroll-padding and scroll-margin itself; resize first so it sees pages loaded on demand
+            if (lenis) { lenis.resize(); requestAnimationFrame(() => lenis.scrollTo(el)) }
+            else el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }
         }
       }, 50)
       return () => clearInterval(t)

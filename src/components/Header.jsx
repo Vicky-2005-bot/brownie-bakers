@@ -5,11 +5,14 @@ import { ShoppingBag } from 'lucide-react'
 import { useCart } from '../lib/cart'
 import { ORDER } from '../lib/primary'
 import { branches, tel } from '../data/locations'
+import { menu, startingPrice } from '../data/menu'
+import { rupees } from '../lib/format'
 import Arrow from './Arrow'
 
+const signatureFrom = Math.min(...menu.filter((i) => i.category === 'signature-cakes').map(startingPrice))
 const links = [
   { to: '/menu', label: 'Menu', note: 'full list' },
-  { to: '/#signature', label: 'Signature cakes', note: 'from ₹599' },
+  { to: '/#signature', label: 'Signature cakes', note: `from ${rupees(signatureFrom)}` },
   { to: '/custom-cakes', label: 'Custom cakes', note: 'your design' },
   { to: '/#shops', label: 'Our shops', note: '3 in Theni' },
   { to: '/pay', label: 'Pay online', note: 'UPI' },
